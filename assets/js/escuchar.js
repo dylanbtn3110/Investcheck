@@ -8,7 +8,7 @@
   if (!voice || !voice.canSpeak) return;
 
   var active = null;
-  var SKIP = '.icon, button, .lesson-status, [data-no-voice]';
+  var SKIP = '.icon, button:not(.term), .lesson-status, [data-no-voice]';
   var BLOCKS = 'h2, h3, summary, p, dt, dd, li';
 
   /* Arma el texto bloque por bloque para que la voz haga pausas entre título, párrafos y listas */

@@ -626,3 +626,14 @@ html.dyslexia .icon { letter-spacing: normal; word-spacing: normal; }
 .accordion-body > .listen-btn:first-child { margin-bottom: var(--space-sm); }
 .accordion-body > .listen-btn:last-child, article.card > .listen-btn { margin-top: var(--space-md); margin-right: var(--space-lg); }
 .listen-btn[aria-pressed="true"] { color: var(--color-risk-high); }
+
+/* ---------- Glosario emergente ---------- */
+button.term { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted var(--color-primary); text-decoration-thickness: 2px; text-underline-offset: 0.2em; display: inline; }
+button.term:hover, button.term[aria-expanded="true"] { color: var(--color-primary); }
+.term-pop { position: absolute; z-index: 70; padding: var(--space-md); background: var(--color-white); color: var(--color-ink);
+  border: 1px solid var(--color-gray-200, #e2e8f0); border-radius: var(--radius-card); box-shadow: 0 8px 24px rgb(11 27 63 / 18%); }
+.term-pop p { margin: 0; }
+.term-pop-title { font-weight: 700; margin-bottom: var(--space-xs, 0.25rem) !important; color: var(--color-primary); }
+.term-pop-def { font-size: 0.9375rem; line-height: 1.5; color: var(--color-gray-600); }
+@media print { .term-pop { display: none !important; } button.term { text-decoration: none; } }

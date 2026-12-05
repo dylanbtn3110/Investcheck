@@ -60,7 +60,9 @@
 
   function applyContrast() { root.classList.toggle('hc', !!settings.contrast); }
   function applyMotion() { root.classList.toggle('reduce-motion', !!settings.motion); }
-  function applyLang() { if (I18n) I18n.setLang(settings.lang); }
+  /* Avisa antes y después de cambiar el idioma (el glosario quita o vuelve a poner sus términos) */
+  function langEvent(name) { try { document.dispatchEvent(new CustomEvent(name, { detail: settings.lang })); } catch (e) { /* navegador antiguo */ } }
+  function applyLang() { langEvent('investcheck:before-lang'); if (I18n) I18n.setLang(settings.lang); langEvent('investcheck:lang'); }
 
   /* ---------- Lectura: modo dislexia, tamaño de texto y guía de lectura ---------- */
 
