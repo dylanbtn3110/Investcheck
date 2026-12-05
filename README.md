@@ -24,7 +24,7 @@ Curso **1ASI0385 – IHC y Tecnologías Móviles** (NRC 6373, ciclo 2026-10) · 
 
 ## Sitio web
 
-Sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de compilación).
+Sitio estático (HTML, CSS y JavaScript, sin paso de compilación). Las funciones que necesitan servidor (cuentas e IA) son opcionales y corren como funciones de Netlify; sin ellas, el sitio funciona igual en GitHub Pages.
 
 | Página | Qué hace |
 |---|---|
@@ -34,23 +34,41 @@ Sitio estático (HTML, CSS y JavaScript, sin dependencias ni paso de compilació
 | `senales.html` | Las 6 señales: qué son, por qué importan y qué hacer |
 | `verificar.html` | Cómo verificar al emisor en SMV, SBS y SUNAT, y revisor de formato de RUC |
 | `nosotros.html` | Misión, visión, valores, hallazgos de entrevistas y equipo |
+| `cuenta.html` | Cuenta opcional: registro, inicio de sesión, historial en la nube, cerrar sesión y eliminar la cuenta |
+| `apoyar.html` | Apoya el proyecto: pasarela de pago en modo de prueba (no cobra nada) |
 
 ```
-assets/css/   tokens.css · base.css · components.css
-assets/js/    main.js · risk.js · evaluar.js · verificar.js · aprende.js
-assets/img/   isotipo, logotipo y favicon en SVG
-tokens.json   mismos tokens que tokens.css, para Figma y las apps
-tests/        pruebas con node:test
+assets/css/        tokens.css · base.css · components.css
+assets/js/         main.js · risk.js · evaluar.js · verificar.js · aprende.js · voz.js · asistente*.js · senales3d.js · cuenta.js · pago*.js
+assets/img/        isotipo, logotipo, favicon e íconos PNG de la app
+manifest.webmanifest · sw.js   app instalable y uso sin conexión (PWA)
+netlify/functions/ API: estado, registro, login, cuenta, apoyos y asistente
+netlify/lib/       lógica de cuentas, conexión con la IA y utilidades
+scripts/build.mjs  copia el sitio a dist/ para Netlify
+tokens.json        mismos tokens que tokens.css, para Figma y las apps
+tests/             pruebas con node:test
 ```
 
-**Probar en local:** `npm start` y abrir http://localhost:8000. **Pruebas:** `npm test` (Node 20 o superior).
+**Probar en local:** `npm start` y abrir http://localhost:8000 (solo el sitio). Para probar también las cuentas y la IA: `npm run dev` y abrir http://localhost:8888 (descarga la herramienta de Netlify la primera vez). **Pruebas:** `npm test` (Node 20 o superior).
 
-**Publicar en GitHub Pages:** Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)`. El sitio usa rutas relativas, así que funciona bajo `/Investcheck/`.
+**Publicar en Netlify (recomendado):** importar el repositorio en Netlify; `netlify.toml` ya define el build (`npm run build`), la carpeta `dist` y las funciones. Las cuentas usan Netlify Blobs y no necesitan configuración. Variables de entorno opcionales (*Site configuration → Environment variables*):
+
+| Variable | Para qué |
+|---|---|
+| `IA_API_URL` | Dirección del endpoint de *chat completions* del proveedor de IA (cualquier proveedor compatible con ese formato) |
+| `IA_API_KEY` | Clave del proveedor de IA |
+| `IA_MODEL` | Nombre del modelo, según la documentación del proveedor |
+| `IA_MAX_POR_HORA` / `IA_MAX_POR_DIA` | Límite de análisis con IA por persona y hora (20) y total por día (300), para cuidar el costo |
+| `AUTH_SECRET` | Opcional. Secreto para firmar las sesiones; si no se define, se genera uno y se guarda en Netlify Blobs |
+
+Si faltan las tres variables `IA_*`, el asistente analiza el mensaje solo en el navegador, con reglas.
+
+**Publicar en GitHub Pages:** Settings → Pages → *Deploy from a branch* → rama `main`, carpeta `/ (root)`. El sitio usa rutas relativas, así que funciona bajo `/Investcheck/`. Ahí no hay funciones: la página de cuenta lo explica y el asistente usa las reglas.
 
 Notas para el equipo:
 
-- El header y el footer están repetidos en cada `.html`. Si cambias un enlace de navegación, cámbialo en las seis páginas.
-- Los datos del usuario (borrador, historial, avance de lecciones) viven solo en `localStorage`; no hay servidor.
+- El header y el footer están repetidos en cada `.html`. Si cambias un enlace de navegación, cámbialo en todas las páginas.
+- Sin cuenta, los datos del usuario (borrador, historial, avance de lecciones, apoyos) viven solo en `localStorage`. Con cuenta, el historial y los apoyos se copian a Netlify Blobs; nunca se guardan datos de tarjetas.
 - Tipografías e íconos se cargan desde Google Fonts (Plus Jakarta Sans, Inter y Material Symbols Rounded).
 - `risk.js` define cómo se calcula el nivel de riesgo. Si se cambian los umbrales, actualizar también `senales.html` y `nosotros.html`.
 - No hay fotografías de personas. Cuando el equipo tenga fotos propias o con licencia, agregarlas con texto alternativo (ver `assets/img/README.md`).
@@ -84,6 +102,15 @@ Además del flujo de evaluación, el sitio incluye (todo en el navegador, sin se
 - Señales de alerta: compartir una señal (enlace o imagen).
 - Verificar emisor: escaneo de QR con RUC, búsqueda por nombre en la SUNAT y enlace a las sanciones de la SMV.
 
-No se implementan US26 (necesita servidor) ni las historias de visión a futuro (US36–US38, US41, US49, US50). El quechua es una versión beta y debe revisarla un hablante.
+No se implementan US26 (necesita servidor) ni las historias de visión a futuro (US41, US49, US50). El quechua es una versión beta y debe revisarla un hablante.
 
-Pruebas: `npm test` (27 pruebas unitarias). La prueba de extremo a extremo está en `tests/e2e/e2e.js` y necesita Playwright y un servidor local (`npm start`).
+## Funciones agregadas a pedido del docente
+
+- **Versión mobile instalable (PWA):** `manifest.webmanifest`, íconos y `sw.js`. Se instala desde Ajustes → “Instalar la app” (o el menú del navegador; en iPhone, Compartir → “Agregar a inicio”) y abre sin conexión.
+- **Interfaz por voz (`voz.js`):** “Escuchar resultado” lee en voz alta el nivel de riesgo, las señales y qué verificar. En el asistente, “Dictar” permite dictar el mensaje de la oferta (Chrome, Edge y Safari; en otros navegadores el botón no aparece).
+- **Interactividad 3D (`senales3d.js`):** en el inicio, las 6 señales son tarjetas que giran para mostrar “qué hacer” y se inclinan al mover el mouse. Respeta “Reducir movimiento” y funciona con teclado y lector de pantalla.
+- **Agente IA (`asistente-core.js`, `asistente.js`, `netlify/functions/asistente.mjs`):** en Evaluar, la persona pega o dicta el mensaje que recibió; el asistente propone las respuestas con la frase del mensaje que las respalda y llena el formulario para que ella lo revise. Solo analiza ofertas de inversión: los textos de otros temas se rechazan antes de llegar a la IA, la IA tiene instrucciones de no responder nada más, y se descartan las citas que no están en el mensaje y las explicaciones que recomiendan invertir o califican una oferta como segura. Sin IA configurada, analiza con reglas en el navegador.
+- **Login y registro (`cuenta.html`, US36–US38):** cuenta opcional con contraseña cifrada con scrypt, sesión firmada que vence en 7 días, bloqueo temporal tras 5 intentos fallidos, historial sincronizado entre dispositivos, cerrar sesión (con opción de borrar los datos del navegador) y eliminar la cuenta.
+- **Pasarela de pago en modo de prueba (`apoyar.html`):** aporte voluntario con validación de tarjeta (Luhn, vencimiento, código), tarjetas de prueba para los caminos aprobado, rechazado y verificación del banco, y comprobante. Una tarjeta real nunca se procesa y el número no sale del navegador.
+
+Pruebas: `npm test` (60 pruebas unitarias: riesgo, RUC, funciones ampliadas, asistente, IA, cuentas y pagos). La prueba de extremo a extremo está en `tests/e2e/e2e.js` y necesita Playwright y un servidor local (`npm start`).

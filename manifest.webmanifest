@@ -1,0 +1,22 @@
+{
+  "name": "InvestCheck · Revisa antes de invertir",
+  "short_name": "InvestCheck",
+  "description": "Descubre si una oferta de inversión muestra señales de alerta. Gratis, en 5 minutos y sin conocimientos financieros.",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1D4ED8",
+  "categories": ["education", "finance"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Evaluar una oferta", "short_name": "Evaluar", "url": "./evaluar.html", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Verificar al emisor", "short_name": "Verificar", "url": "./verificar.html", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

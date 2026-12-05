@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · InvestCheck</title>
+  <meta name="description" content="Crea una cuenta opcional para guardar tu historial de evaluaciones y verlo en otro dispositivo.">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta property="og:title" content="Mi cuenta · InvestCheck">
+  <meta property="og:description" content="Crea una cuenta opcional para guardar tu historial de evaluaciones y verlo en otro dispositivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="InvestCheck, inicio">
+      <img src="assets/img/isotipo.svg" alt="" width="32" height="32">
+      <span>Invest<strong>Check</strong></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="evaluar.html">Evaluar oferta</a></li>
+        <li><a href="aprende.html">Aprende</a></li>
+        <li><a href="senales.html">Señales de alerta</a></li>
+        <li><a href="verificar.html">Verificar emisor</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="ayuda.html">Centro de ayuda</a></li>
+        <li class="nav-account"><a href="cuenta.html" aria-current="page"><span class="icon icon-sm" aria-hidden="true">account_circle</span><span class="nav-account-label">Ingresar</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn header-cta" href="evaluar.html">Iniciar<span class="long">&nbsp;evaluación</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+      <span class="icon" aria-hidden="true">menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="container page-head">
+  <p class="eyebrow">Mi cuenta</p>
+  <h1 style="margin-top: var(--space-sm);">Tu cuenta en InvestCheck</h1>
+  <p class="lead">La cuenta es opcional. Sirve para guardar tu historial de evaluaciones y verlo en otro dispositivo. Puedes usar todo InvestCheck sin ella.</p>
+</div>
+
+<section class="section" style="padding-top: var(--space-md);" aria-label="Cuenta">
+  <div class="container">
+    <div class="account-wrap">
+
+      <div class="note" id="cuenta-sin-servidor" hidden>
+        <span class="icon" aria-hidden="true">cloud_off</span>
+        <p>Las cuentas funcionan en la versión publicada del sitio. Esta copia no tiene servidor, pero puedes usar todo InvestCheck sin cuenta: tus evaluaciones se guardan en este navegador.</p>
+      </div>
+
+      <div class="note" id="cuenta-aviso" hidden role="status">
+        <span class="icon" aria-hidden="true">info</span>
+        <p id="cuenta-aviso-texto"></p>
+      </div>
+
+      <div id="cuenta-acceso">
+        <div class="tabs" role="tablist" aria-label="Acceso a la cuenta">
+          <button type="button" role="tab" id="tab-ingresar" aria-controls="panel-ingresar" aria-selected="true">Iniciar sesión</button>
+          <button type="button" role="tab" id="tab-registro" aria-controls="panel-registro" aria-selected="false" tabindex="-1">Crear cuenta</button>
+        </div>
+
+        <div id="panel-ingresar" role="tabpanel" aria-labelledby="tab-ingresar">
+          <form class="card form-grid" id="form-ingresar" novalidate>
+            <div class="field">
+              <label for="login-email">Correo</label>
+              <input class="control" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="login-email-error">
+              <p class="error-msg" id="login-email-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe tu correo.</span></p>
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <div class="input-group">
+                <input class="control" id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
+                <button type="button" class="input-btn" data-toggle-password="login-password" aria-pressed="false">Mostrar</button>
+              </div>
+              <p class="error-msg" id="login-password-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe tu contraseña.</span></p>
+            </div>
+            <p class="form-error" id="login-error" role="alert" hidden></p>
+            <button class="btn btn-block" type="submit">Iniciar sesión</button>
+            <p class="caption">¿No tienes cuenta? <button type="button" class="link-btn" data-goto="registro">Crea una</button></p>
+          </form>
+        </div>
+
+        <div id="panel-registro" role="tabpanel" aria-labelledby="tab-registro" hidden>
+          <form class="card form-grid" id="form-registro" novalidate>
+            <div class="field">
+              <label for="reg-name">Nombre</label>
+              <input class="control" id="reg-name" name="name" type="text" maxlength="60" autocomplete="name" aria-describedby="reg-name-error">
+              <p class="error-msg" id="reg-name-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe tu nombre.</span></p>
+            </div>
+            <div class="field">
+              <label for="reg-email">Correo</label>
+              <input class="control" id="reg-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="reg-email-error">
+              <p class="error-msg" id="reg-email-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe tu correo.</span></p>
+            </div>
+            <div class="field">
+              <label for="reg-password">Contraseña</label>
+              <div class="input-group">
+                <input class="control" id="reg-password" name="password" type="password" maxlength="128" autocomplete="new-password" aria-describedby="reg-password-hint reg-password-error">
+                <button type="button" class="input-btn" data-toggle-password="reg-password" aria-pressed="false">Mostrar</button>
+              </div>
+              <p class="hint" id="reg-password-hint">Al menos 8 caracteres, con letras y números.</p>
+              <p class="error-msg" id="reg-password-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Revisa la contraseña.</span></p>
+            </div>
+            <div class="field">
+              <label class="check-row" for="reg-acepta">
+                <input type="checkbox" id="reg-acepta" aria-describedby="reg-acepta-error">
+                <span>Acepto que InvestCheck guarde mi nombre, mi correo y mi historial de evaluaciones para mostrármelos en otros dispositivos. Puedo eliminar mi cuenta cuando quiera.</span>
+              </label>
+              <p class="error-msg" id="reg-acepta-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Debes aceptar cómo usamos tus datos para crear la cuenta.</span></p>
+            </div>
+            <p class="form-error" id="registro-error" role="alert" hidden></p>
+            <button class="btn btn-block" type="submit">Crear cuenta</button>
+            <p class="caption">¿Ya tienes cuenta? <button type="button" class="link-btn" data-goto="ingresar">Inicia sesión</button></p>
+          </form>
+        </div>
+      </div>
+
+      <div id="cuenta-panel" hidden>
+        <div class="card account-id">
+          <span class="avatar" id="cuenta-inicial" aria-hidden="true"></span>
+          <div>
+            <h2 class="t-h3" id="cuenta-nombre" tabindex="-1"></h2>
+            <p class="muted" id="cuenta-correo"></p>
+            <p class="caption" id="cuenta-desde"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="t-h3">Historial en tu cuenta</h2>
+          <p style="margin-top: var(--space-sm);" id="cuenta-historial-texto"></p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="cuenta-sincronizar"><span class="icon icon-sm" aria-hidden="true">sync</span>Sincronizar ahora</button>
+            <a class="btn btn-tertiary" href="evaluar.html#historial">Ver mi historial</a>
+          </div>
+          <p class="caption" id="cuenta-sync-estado" role="status" style="margin-top: var(--space-sm);"></p>
+        </div>
+
+        <div class="card">
+          <h2 class="t-h3">Tus apoyos</h2>
+          <div id="cuenta-apoyos" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="t-h3">Sesión y datos</h2>
+          <p class="muted" style="margin-top: var(--space-sm);">Puedes cerrar sesión en este dispositivo o eliminar tu cuenta y todo lo que guardamos en ella.</p>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="cuenta-salir"><span class="icon icon-sm" aria-hidden="true">logout</span>Cerrar sesión</button>
+            <button type="button" class="btn btn-critical" id="cuenta-eliminar"><span class="icon icon-sm" aria-hidden="true">delete</span>Eliminar mi cuenta</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="dialog" id="dialog-salir" aria-labelledby="salir-title">
+  <form method="dialog">
+    <h2 id="salir-title">¿Cerrar sesión?</h2>
+    <p class="muted">Tu historial sigue guardado en tu cuenta.</p>
+    <label class="check-row" style="margin-top: var(--space-md);">
+      <input type="checkbox" id="salir-borrar">
+      <span>Borrar también las evaluaciones de este navegador (por ejemplo, si es un equipo compartido).</span>
+    </label>
+    <div class="actions">
+      <button type="submit" value="cancel" class="btn btn-tertiary" autofocus>Cancelar</button>
+      <button type="submit" value="ok" class="btn">Cerrar sesión</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="dialog-eliminar" aria-labelledby="eliminar-title" aria-describedby="eliminar-text">
+  <form id="form-eliminar" novalidate>
+    <h2 id="eliminar-title">¿Eliminar tu cuenta?</h2>
+    <p class="muted" id="eliminar-text">Borraremos tu nombre, tu correo, tu historial y tus apoyos guardados en la cuenta. No se puede deshacer. Las evaluaciones de este navegador no se borran.</p>
+    <div class="field" style="margin-top: var(--space-md);">
+      <label for="eliminar-password">Escribe tu contraseña para confirmar</label>
+      <input class="control" id="eliminar-password" type="password" autocomplete="current-password" aria-describedby="eliminar-password-error">
+      <p class="error-msg" id="eliminar-password-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe tu contraseña.</span></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-tertiary" id="eliminar-cancelar" autofocus>Cancelar</button>
+      <button type="submit" class="btn btn-critical">Eliminar cuenta</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="InvestCheck, inicio">
+          <img src="assets/img/isotipo-negativo.svg" alt="" width="32" height="32">
+          <span>Invest<strong>Check</strong></span>
+        </a>
+        <p style="margin-top: var(--space-md); max-width: 28rem;">Revisa antes de invertir. Una plataforma educativa para entender el riesgo de una oferta antes de comprometer tu dinero.</p>
+      </div>
+      <div>
+        <h2>Plataforma</h2>
+        <ul>
+          <li><a href="evaluar.html">Evaluar oferta</a></li>
+          <li><a href="aprende.html">Aprende</a></li>
+          <li><a href="senales.html">Señales de alerta</a></li>
+          <li><a href="verificar.html">Verificar emisor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Proyecto</h2>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="ayuda.html">Centro de ayuda</a></li>
+          <li><a href="ayuda.html#soporte">Contacto</a></li>
+          <li><a href="apoyar.html">Apoya el proyecto</a></li>
+          <li><a href="cuenta.html">Mi cuenta</a></li>
+          <li><a href="https://github.com/dylanbtn3110/Investcheck" rel="noopener">Código en GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Sin cuenta, tus respuestas se guardan solo en tu navegador.</p>
+      <p style="margin-top: var(--space-sm);">Proyecto académico · Universidad Peruana de Ciencias Aplicadas · 1ASI0385 IHC y Tecnologías Móviles · 2026-10</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/risk.js" defer></script>
+<script src="assets/js/verificar.js" defer></script>
+<script src="assets/js/extras-core.js" defer></script>
+<script src="assets/js/ajustes.js" defer></script>
+<script src="assets/js/cuenta.js" defer></script>
+</body>
+</html>

@@ -11,6 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
@@ -35,6 +37,7 @@
         <li><a href="verificar.html">Verificar emisor</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="ayuda.html">Centro de ayuda</a></li>
+        <li class="nav-account"><a href="cuenta.html"><span class="icon icon-sm" aria-hidden="true">account_circle</span><span class="nav-account-label">Ingresar</span></a></li>
       </ul>
     </nav>
     <a class="btn header-cta" href="evaluar.html">Iniciar<span class="long">&nbsp;evaluación</span></a>
@@ -104,7 +107,7 @@
     <div class="section-head">
       <span class="eyebrow">Cómo funciona</span>
       <h2 id="como-title">Tres pasos para revisar una oferta</h2>
-      <p>No necesitas registrarte. Tus respuestas se quedan en tu navegador.</p>
+      <p>No necesitas registrarte: la cuenta es opcional. Sin cuenta, tus respuestas se quedan en tu navegador.</p>
     </div>
     <ol class="steps">
       <li><div class="card"><h3>Cuéntanos la oferta</h3><p>Ingresa el monto, la rentabilidad prometida y quién la ofrece. Son 4 pasos cortos.</p></div></li>
@@ -156,13 +159,92 @@
       <span class="eyebrow">Señales de alerta</span>
       <h2 id="senales-title">Lo que revisamos en cada oferta</h2>
     </div>
-    <div class="grid grid-3">
-      <a class="card card-link" href="senales.html#rentabilidad"><h3><span class="icon" aria-hidden="true">percent</span>Rentabilidad irreal</h3><p>Ganancias muy por encima de lo que ofrece el sistema formal.</p></a>
-      <a class="card card-link" href="senales.html#regulacion"><h3><span class="icon" aria-hidden="true">account_balance</span>Emisor no regulado</h3><p>La empresa o persona no figura en los registros de la SMV o la SBS.</p></a>
-      <a class="card card-link" href="senales.html#presion"><h3><span class="icon" aria-hidden="true">schedule</span>Presión de tiempo</h3><p>“Solo hoy” o “quedan pocos cupos” para que no verifiques.</p></a>
-      <a class="card card-link" href="senales.html#referidos"><h3><span class="icon" aria-hidden="true">group_add</span>Captación por referidos</h3><p>Ganas más si traes a otras personas. Es una señal de esquema piramidal.</p></a>
-      <a class="card card-link" href="senales.html#garantia"><h3><span class="icon" aria-hidden="true">gpp_maybe</span>Ganancia garantizada</h3><p>Prometen que no hay riesgo. Toda inversión puede perder valor.</p></a>
-      <a class="card card-link" href="senales.html#contrato"><h3><span class="icon" aria-hidden="true">description</span>Sin contrato por escrito</h3><p>Sin documento, no hay condiciones claras ni dónde reclamar.</p></a>
+    <p class="muted flip-hint" hidden>Toca “Qué hacer” para girar cada tarjeta.</p>
+    <div class="grid grid-3 flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">percent</span>Rentabilidad irreal</h3>
+            <p>Ganancias muy por encima de lo que ofrece el sistema formal.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-rentabilidad"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-rentabilidad">
+            <p class="label">Qué hacer · Rentabilidad irreal</p>
+            <p>Pide por escrito de dónde sale la ganancia. Compárala con depósitos a plazo o fondos regulados.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#rentabilidad">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-rentabilidad"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">account_balance</span>Emisor no regulado</h3>
+            <p>La empresa o persona no figura en los registros de la SMV o la SBS.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-regulacion"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-regulacion">
+            <p class="label">Qué hacer · Emisor no regulado</p>
+            <p>Busca el nombre y el RUC en los portales de la SMV y la SBS antes de transferir dinero.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="verificar.html">Cómo verificar</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-regulacion"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">schedule</span>Presión de tiempo</h3>
+            <p>“Solo hoy” o “quedan pocos cupos” para que no verifiques.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-presion"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-presion">
+            <p class="label">Qué hacer · Presión de tiempo</p>
+            <p>Tómate el tiempo que necesites. Si la oferta desaparece porque quieres verificar, esa es una respuesta.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#presion">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-presion"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">group_add</span>Captación por referidos</h3>
+            <p>Ganas más si traes a otras personas. Es una señal de esquema piramidal.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-referidos"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-referidos">
+            <p class="label">Qué hacer · Captación por referidos</p>
+            <p>Pregunta qué producto o servicio se vende. Si la ganancia depende de reclutar, desconfía.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#referidos">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-referidos"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">gpp_maybe</span>Ganancia garantizada</h3>
+            <p>Prometen que no hay riesgo. Toda inversión puede perder valor.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-garantia"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-garantia">
+            <p class="label">Qué hacer · Ganancia garantizada</p>
+            <p>Pide las condiciones por escrito y pregunta qué pasa si algo sale mal.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#garantia">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-garantia"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">description</span>Sin contrato por escrito</h3>
+            <p>Sin documento, no hay condiciones claras ni dónde reclamar.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-contrato"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-contrato">
+            <p class="label">Qué hacer · Sin contrato por escrito</p>
+            <p>Pide el contrato y léelo completo antes de decidir. Si tienes dudas, consúltalo con alguien de confianza que no gane con tu decisión.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#contrato">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-contrato"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -245,7 +327,7 @@
       <details class="accordion"><summary>¿Es una app de inversión o un bróker?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
         <div class="accordion-body"><p>No. No recibimos dinero ni vendemos productos financieros. Somos una herramienta educativa.</p></div></details>
       <details class="accordion"><summary>¿Qué pasa con mis datos?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
-        <div class="accordion-body"><p>Tus respuestas se guardan solo en tu navegador, para que puedas retomar la evaluación y ver tu historial. No las enviamos a ningún servidor. Puedes borrarlas cuando quieras.</p></div></details>
+        <div class="accordion-body"><p>Si no creas una cuenta, tus respuestas se guardan solo en tu navegador, para que puedas retomar la evaluación y ver tu historial. Si creas una cuenta (es opcional), también guardamos tu nombre, tu correo y tu historial para que lo veas en otro dispositivo; puedes eliminar la cuenta cuando quieras. El asistente con IA solo envía el texto que pegas para analizarlo y no lo guarda.</p></div></details>
       <details class="accordion"><summary>¿Un riesgo bajo significa que es seguro?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
         <div class="accordion-body"><p>No. Significa que no detectamos señales graves en lo que nos contaste. Toda inversión tiene riesgo y siempre conviene verificar la autorización del emisor.</p></div></details>
       <details class="accordion"><summary>¿InvestCheck reemplaza a la SMV o la SBS?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
@@ -255,7 +337,7 @@
       <details class="accordion"><summary>¿Qué hago si creo que una oferta es una estafa?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
         <div class="accordion-body"><p>No transfieras dinero y guarda las pruebas: capturas, contratos y mensajes. Puedes informarlo a la SBS desde su sección de <a href="https://www.sbs.gob.pe/usuarios/nuestros-servicios/servicios-sbs/denuncias-y-reclamos/denuncias">denuncias</a> o a la SMV en su <a href="https://www.gob.pe/smv">portal oficial</a>. Si ya perdiste dinero, presenta una denuncia en la Policía o el Ministerio Público. InvestCheck no recibe ni tramita denuncias.</p></div></details>
       <details class="accordion"><summary>¿Cuánto cuesta?<span class="icon chevron" aria-hidden="true">expand_more</span></summary>
-        <div class="accordion-body"><p>Es gratis y no necesitas crear una cuenta.</p></div></details>
+        <div class="accordion-body"><p>Es gratis y no necesitas crear una cuenta. Si quieres, puedes <a href="apoyar.html">apoyar el proyecto</a> (por ahora es una pasarela en modo de prueba y no cobra nada).</p></div></details>
     </div>
   </div>
 </section>
@@ -296,12 +378,14 @@
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="ayuda.html">Centro de ayuda</a></li>
           <li><a href="ayuda.html#soporte">Contacto</a></li>
+          <li><a href="apoyar.html">Apoya el proyecto</a></li>
+          <li><a href="cuenta.html">Mi cuenta</a></li>
           <li><a href="https://github.com/dylanbtn3110/Investcheck" rel="noopener">Código en GitHub</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-legal">
-      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Tus respuestas se guardan solo en tu navegador.</p>
+      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Sin cuenta, tus respuestas se guardan solo en tu navegador.</p>
       <p style="margin-top: var(--space-sm);">Proyecto académico · Universidad Peruana de Ciencias Aplicadas · 1ASI0385 IHC y Tecnologías Móviles · 2026-10</p>
     </div>
   </div>
@@ -313,5 +397,6 @@
 <script src="assets/js/verificar.js" defer></script>
 <script src="assets/js/extras-core.js" defer></script>
 <script src="assets/js/ajustes.js" defer></script>
+<script src="assets/js/senales3d.js" defer></script>
 </body>
 </html>

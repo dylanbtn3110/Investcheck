@@ -1,6 +1,7 @@
 # Dependencias y builds
 node_modules/
 dist/
+.netlify/
 build/
 .gradle/
 *.apk

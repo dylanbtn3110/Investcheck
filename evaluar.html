@@ -11,6 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_PE">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
@@ -35,6 +37,7 @@
         <li><a href="verificar.html">Verificar emisor</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="ayuda.html">Centro de ayuda</a></li>
+        <li class="nav-account"><a href="cuenta.html"><span class="icon icon-sm" aria-hidden="true">account_circle</span><span class="nav-account-label">Ingresar</span></a></li>
       </ul>
     </nav>
     <a class="btn header-cta" href="evaluar.html">Iniciar<span class="long">&nbsp;evaluación</span></a>
@@ -48,12 +51,42 @@
 <div class="container page-head">
   <p class="eyebrow">Evaluar oferta</p>
   <h1 style="margin-top: var(--space-sm);">Evalúa una oferta de inversión</h1>
-  <p class="lead">Responde 4 pasos cortos. Revisamos 6 señales de alerta y te decimos qué verificar. No guardamos tus datos fuera de tu navegador.</p>
+  <p class="lead">Responde 4 pasos cortos. Revisamos 6 señales de alerta y te decimos qué verificar. Si no creas una cuenta, tus datos no salen de tu navegador.</p>
 </div>
 
 <section class="section" style="padding-top: var(--space-md);" aria-label="Evaluación">
   <div class="container">
     <div style="max-width: 44rem; margin-inline: auto;" id="evaluacion">
+
+      <details class="assistant" id="asistente">
+        <summary>
+          <span class="assistant-icon" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+          <span class="assistant-summary-text">
+            <strong>¿Te llegó la oferta por mensaje?</strong>
+            <span class="caption">Pégala o díctala y el asistente te ayuda a llenar la evaluación.</span>
+          </span>
+          <span class="icon chevron" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="assistant-body">
+          <div class="field" id="asistente-field">
+            <label for="asistente-texto">Mensaje de la oferta</label>
+            <textarea class="control" id="asistente-texto" rows="5" maxlength="4000" aria-describedby="asistente-hint asistente-error" placeholder="Ejemplo: Invierte S/ 5,000 y gana 10 % mensual garantizado. Solo hasta el viernes…"></textarea>
+            <p class="hint" id="asistente-hint">Solo analiza ofertas de inversión. No incluyas nombres, teléfonos ni otros datos personales.</p>
+            <p class="error-msg" id="asistente-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Pega o dicta el mensaje de la oferta.</span></p>
+          </div>
+          <p class="caption" id="asistente-modo" style="margin-top: var(--space-sm);"></p>
+          <label class="check-row" id="asistente-ia-row" hidden>
+            <input type="checkbox" id="asistente-ia" checked>
+            <span>Analizar con IA. El texto se envía a un servicio de IA externo solo para este análisis y no se guarda.</span>
+          </label>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" id="asistente-analizar"><span class="icon icon-sm" aria-hidden="true">search_insights</span>Analizar mensaje</button>
+            <button type="button" class="btn btn-secondary" id="asistente-dictar" aria-pressed="false" hidden><span class="icon icon-sm" aria-hidden="true">mic</span><span class="label">Dictar</span></button>
+          </div>
+          <p class="caption" id="asistente-estado" role="status" aria-live="polite" style="margin-top: var(--space-sm);"></p>
+          <div id="asistente-resultado"></div>
+        </div>
+      </details>
 
       <div class="note" id="draft-note" hidden style="margin-bottom: var(--space-lg);">
         <span class="icon" aria-hidden="true">history</span>
@@ -222,12 +255,14 @@
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="ayuda.html">Centro de ayuda</a></li>
           <li><a href="ayuda.html#soporte">Contacto</a></li>
+          <li><a href="apoyar.html">Apoya el proyecto</a></li>
+          <li><a href="cuenta.html">Mi cuenta</a></li>
           <li><a href="https://github.com/dylanbtn3110/Investcheck" rel="noopener">Código en GitHub</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-legal">
-      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Tus respuestas se guardan solo en tu navegador.</p>
+      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Sin cuenta, tus respuestas se guardan solo en tu navegador.</p>
       <p style="margin-top: var(--space-sm);">Proyecto académico · Universidad Peruana de Ciencias Aplicadas · 1ASI0385 IHC y Tecnologías Móviles · 2026-10</p>
     </div>
   </div>
@@ -239,6 +274,9 @@
 <script src="assets/js/verificar.js" defer></script>
 <script src="assets/js/extras-core.js" defer></script>
 <script src="assets/js/ajustes.js" defer></script>
+<script src="assets/js/voz.js" defer></script>
+<script src="assets/js/asistente-core.js" defer></script>
 <script src="assets/js/evaluar.js" defer></script>
+<script src="assets/js/asistente.js" defer></script>
 </body>
 </html>

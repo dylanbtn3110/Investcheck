@@ -330,6 +330,7 @@
           document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
           form.elements.amount.focus({ preventScroll: true });
         } }),
+        listenButton(level, res),
         el('button', { type: 'button', class: 'btn btn-tertiary btn-block', onclick: function () { window.print(); } }, icon('print', 'icon-sm'), 'Guardar como PDF')
       )
     );
@@ -368,6 +369,36 @@
     document.getElementById(headingId).focus({ preventScroll: true });
   }
 
+  /* Interfaz por voz: lee el resultado en voz alta (nivel, señales y qué verificar) */
+  function listenButton(level, res) {
+    var Voice = window.InvestCheckVoice;
+    if (!Voice || !Voice.canSpeak) return null;
+    var label = el('span', { text: 'Escuchar resultado' });
+    var ic = icon('volume_up', 'icon-sm');
+    var btn = el('button', { type: 'button', class: 'btn btn-tertiary btn-block', 'aria-pressed': 'false' }, ic, label);
+    function reset() { btn.setAttribute('aria-pressed', 'false'); ic.textContent = 'volume_up'; label.textContent = 'Escuchar resultado'; }
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-pressed') === 'true') { Voice.stop(); reset(); return; }
+      var parts = [level.label + '.', res.count + ' de ' + res.total + ' señales de alerta detectadas.', res.summary];
+      res.signals.forEach(function (s) {
+        var state = s.status === 'alert' ? 'Señal de alerta: ' : (s.status === 'ok' ? 'Sin señal: ' : 'Por verificar: ');
+        parts.push(state + s.title + '. ' + s.detail);
+      });
+      parts.push('Qué verificar antes de decidir. ' + res.nextSteps.join(' '));
+      parts.push('Este resultado es educativo. No es una recomendación de inversión.');
+      btn.setAttribute('aria-pressed', 'true');
+      ic.textContent = 'stop_circle';
+      label.textContent = 'Detener lectura';
+      Voice.speak(parts.join(' '), reset);
+    });
+    return btn;
+  }
+
+  /* Cuenta opcional: si hay sesión, el historial se copia también a la cuenta */
+  function syncHistory() {
+    if (window.InvestCheckSession) window.InvestCheckSession.queueHistorySync();
+  }
+
   /* ---------- Historial ---------- */
 
   function getHistory() {
@@ -379,10 +410,12 @@
     var h = getHistory();
     h.unshift(entry);
     store.set(HISTORY_KEY, h.slice(0, HISTORY_MAX));
+    syncHistory();
   }
 
   function removeHistory(id) {
     store.set(HISTORY_KEY, getHistory().filter(function (e) { return e.id !== id; }));
+    syncHistory();
   }
 
   function formatDate(iso) {
@@ -440,7 +473,7 @@
 
   historyClear.addEventListener('click', function () {
     confirmAction({ title: '¿Borrar todo el historial?', text: 'Se eliminarán todas tus evaluaciones guardadas en este navegador.', ok: 'Borrar historial' }).then(function (yes) {
-      if (yes) { store.remove(HISTORY_KEY); renderHistory(); }
+      if (yes) { store.remove(HISTORY_KEY); renderHistory(); syncHistory(); }
     });
   });
 
@@ -717,6 +750,30 @@
     toolsRoot.appendChild(el('button', { type: 'button', class: 'btn btn-secondary', onclick: openExport }, icon('download', 'icon-sm'), 'Exportar historial'));
     if (compareRoot && h.length < 2) compareRoot.textContent = '';
   }
+
+  /* ---------- Asistente: llena el formulario para que la persona revise cada respuesta ---------- */
+
+  window.InvestCheckWizard = {
+    fill: function (proposed) {
+      var current = readAnswers();
+      var merged = {};
+      Object.keys(current).forEach(function (k) {
+        merged[k] = proposed && proposed[k] ? String(proposed[k]) : current[k];
+      });
+      if (!resultBox.hidden) { resultBox.hidden = true; form.hidden = false; }
+      fillAnswers(merged);
+      Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (f) { f.classList.remove('has-error'); });
+      // Va al primer paso con una respuesta pendiente; si no falta nada, a la revisión final
+      var target = 4;
+      for (var n = 1; n <= 4; n++) {
+        var pending = STEP_FIELDS[n].some(function (f) { return f !== 'ruc' && !merged[f]; });
+        if (pending) { target = n; break; }
+      }
+      goTo(target, true);
+      document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return target;
+    }
+  };
 
   /* ---------- Inicio ---------- */
 
