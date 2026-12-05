@@ -330,6 +330,7 @@
           document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
           form.elements.amount.focus({ preventScroll: true });
         } }),
+        listenButton(level, res),
         el('button', { type: 'button', class: 'btn btn-tertiary btn-block', onclick: function () { window.print(); } }, icon('print', 'icon-sm'), 'Guardar como PDF')
       )
     );
@@ -366,6 +367,31 @@
     renderHistory();
     document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
     document.getElementById(headingId).focus({ preventScroll: true });
+  }
+
+  /* Interfaz por voz: lee el resultado en voz alta (nivel, señales y qué verificar) */
+  function listenButton(level, res) {
+    var Voice = window.InvestCheckVoice;
+    if (!Voice || !Voice.canSpeak) return null;
+    var label = el('span', { text: 'Escuchar resultado' });
+    var ic = icon('volume_up', 'icon-sm');
+    var btn = el('button', { type: 'button', class: 'btn btn-tertiary btn-block', 'aria-pressed': 'false' }, ic, label);
+    function reset() { btn.setAttribute('aria-pressed', 'false'); ic.textContent = 'volume_up'; label.textContent = 'Escuchar resultado'; }
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-pressed') === 'true') { Voice.stop(); reset(); return; }
+      var parts = [level.label + '.', res.count + ' de ' + res.total + ' señales de alerta detectadas.', res.summary];
+      res.signals.forEach(function (s) {
+        var state = s.status === 'alert' ? 'Señal de alerta: ' : (s.status === 'ok' ? 'Sin señal: ' : 'Por verificar: ');
+        parts.push(state + s.title + '. ' + s.detail);
+      });
+      parts.push('Qué verificar antes de decidir. ' + res.nextSteps.join(' '));
+      parts.push('Este resultado es educativo. No es una recomendación de inversión.');
+      btn.setAttribute('aria-pressed', 'true');
+      ic.textContent = 'stop_circle';
+      label.textContent = 'Detener lectura';
+      Voice.speak(parts.join(' '), reset);
+    });
+    return btn;
   }
 
   /* ---------- Historial ---------- */
