@@ -291,9 +291,28 @@
     return finish(answers, findings, notes, 'reglas', '');
   }
 
+  /* Rentabilidad irreal: desde 2 % mensual (mismo umbral que risk.js), con su equivalente anual */
+  var UNREALISTIC_MONTHLY = 2;
+  function rateWarning(answers) {
+    var rate = Number(answers.rate);
+    if (!(rate > 0) || !answers.period) return '';
+    var monthly = answers.period === 'anual' ? (Math.pow(1 + rate / 100, 1 / 12) - 1) * 100 : rate;
+    if (monthly < UNREALISTIC_MONTHLY) return '';
+    var annual = (Math.pow(1 + monthly / 100, 12) - 1) * 100;
+    return 'La rentabilidad prometida es irreal: ' + numberText(rate) + ' % ' + answers.period +
+      ' equivale a cerca de ' + (Math.round(annual * 10) / 10) + ' % al año. Los depósitos y fondos regulados rinden mucho menos.';
+  }
+
   function finish(answers, findings, notes, source, explanation) {
     var missing = REQUIRED.filter(function (f) { return !answers[f]; });
-    return { source: source, answers: answers, findings: findings, notes: notes, missing: missing, explanation: explanation || summary(findings, missing), fueraDeTema: false };
+    var text = explanation || summary(findings, missing);
+    var warning = rateWarning(answers);
+    if (warning) {
+      var rateFinding = findings.filter(function (f) { return f.field === 'rate'; })[0];
+      if (rateFinding) rateFinding.detail = (rateFinding.detail ? rateFinding.detail + ' ' : '') + warning.replace('La rentabilidad prometida es irreal: ', 'Es irreal: ');
+      text = warning + ' ' + text;
+    }
+    return { source: source, answers: answers, findings: findings, notes: notes, missing: missing, explanation: text, fueraDeTema: false };
   }
 
   function summary(findings, missing) {

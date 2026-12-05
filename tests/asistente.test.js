@@ -105,6 +105,16 @@ test('asistente: descarta una explicación de la IA que recomienda invertir o di
   assert.doesNotMatch(r.explanation, /Deberías invertir/);
 });
 
+test('asistente: avisa siempre que una rentabilidad desde 2 % mensual es irreal, con su equivalente anual', () => {
+  const r = A.analyze(OFERTA);
+  assert.match(r.explanation, /^La rentabilidad prometida es irreal: 10 % mensual equivale a cerca de 213\.8 % al año/);
+  assert.match(r.findings.find((f) => f.field === 'rate').detail, /Es irreal/);
+  const ia = A.fromModel({ es_oferta: true, rentabilidad: 10, periodo: 'mensual', explicacion: 'Hay presión de tiempo.' }, 'Gana 10% mensual');
+  assert.match(ia.explanation, /irreal.*Hay presión de tiempo/);
+  const normal = A.analyze('Depósito a plazo: invierte 1000 soles al 5% anual.');
+  assert.doesNotMatch(normal.explanation, /irreal/);
+});
+
 test('asistente: rechaza textos vacíos o demasiado largos', () => {
   assert.ok(A.validText('hola'));
   assert.ok(A.validText('x'.repeat(A.MAX_TEXT + 1)));
