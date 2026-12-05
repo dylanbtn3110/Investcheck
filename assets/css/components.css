@@ -583,3 +583,40 @@ details.assistant[open] .chevron { transform: rotate(180deg); }
   .site-nav ul { gap: var(--space-lg); }
   .brand { margin-right: var(--space-xl); }
 }
+
+/* ---------- Lectura: modo dislexia, tamaño de texto y guía de lectura ---------- */
+html.text-s { font-size: 93.75%; }
+html.text-l { font-size: 112.5%; }
+html.text-xl { font-size: 125%; }
+html.dyslexia {
+  --font-display: "Atkinson Hyperlegible", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Inter", system-ui, sans-serif;
+}
+html.dyslexia body { letter-spacing: 0.04em; word-spacing: 0.12em; }
+html.dyslexia p, html.dyslexia li, html.dyslexia dd, html.dyslexia .accordion-body, html.dyslexia .hint { line-height: 1.8; }
+html.dyslexia em, html.dyslexia i, html.dyslexia .finding-quote { font-style: normal; }
+html.dyslexia .icon { letter-spacing: normal; word-spacing: normal; }
+.setting-row-wrap { flex-wrap: wrap; }
+.reading-ruler {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 2.6em; pointer-events: none;
+  background: rgb(29 78 216 / 10%); border-top: 2px solid rgb(29 78 216 / 45%); border-bottom: 2px solid rgb(29 78 216 / 45%);
+}
+@media print { .reading-ruler { display: none !important; } }
+/* Con texto grande, el escritorio usa el menú desplegable del móvil para que nada se desborde */
+@media (min-width: 1024px) {
+  :is(html.text-l, html.text-xl) .nav-toggle { display: inline-flex; }
+  :is(html.text-l, html.text-xl) .brand { margin-right: auto; }
+  :is(html.text-l, html.text-xl) .site-nav {
+    position: absolute; left: 0; right: 0; top: var(--header-height); height: auto; margin-right: 0; display: none;
+    background: var(--color-white); border-bottom: 1px solid var(--color-gray-100); box-shadow: var(--elevation-1);
+    padding: var(--space-sm) var(--margin-side) var(--space-md);
+  }
+  :is(html.text-l, html.text-xl) .site-nav.is-open { display: block; }
+  :is(html.text-l, html.text-xl) .site-nav ul { display: grid; gap: var(--space-sm); height: auto; }
+  :is(html.text-l, html.text-xl) .site-nav li { height: auto; display: block; }
+  :is(html.text-l, html.text-xl) .site-nav a {
+    height: auto; min-height: var(--target-min); padding: 0 var(--space-md); border-radius: var(--radius-control);
+    border-bottom: 0; margin-bottom: 0;
+  }
+  :is(html.text-l, html.text-xl) .nav-account-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}

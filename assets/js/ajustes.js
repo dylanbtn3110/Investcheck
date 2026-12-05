@@ -36,7 +36,7 @@
   /* ---------- Ajustes guardados ---------- */
 
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var settings = Object.assign({ contrast: false, motion: !!prefersReduced, lang: 'es', alerts: true }, store.get(SETTINGS_KEY, {}));
+  var settings = Object.assign({ contrast: false, motion: !!prefersReduced, lang: 'es', alerts: true, dyslexia: false, textSize: 'm', ruler: false }, store.get(SETTINGS_KEY, {}));
 
   function save() { store.set(SETTINGS_KEY, settings); }
 
@@ -62,8 +62,53 @@
   function applyMotion() { root.classList.toggle('reduce-motion', !!settings.motion); }
   function applyLang() { if (I18n) I18n.setLang(settings.lang); }
 
+  /* ---------- Lectura: modo dislexia, tamaño de texto y guía de lectura ---------- */
+
+  var TEXT_SIZES = [
+    { id: 's', label: 'A−', name: 'Texto pequeño' },
+    { id: 'm', label: 'A', name: 'Texto normal' },
+    { id: 'l', label: 'A+', name: 'Texto grande' },
+    { id: 'xl', label: 'A++', name: 'Texto muy grande' }
+  ];
+
+  function loadDyslexiaFont() {
+    if (document.getElementById('fuente-dislexia')) return;
+    var link = el('link', { id: 'fuente-dislexia', rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap' });
+    document.head.appendChild(link);
+  }
+
+  var rulerEl = null;
+  function moveRuler(e) {
+    var point = e.touches ? e.touches[0] : e;
+    if (!rulerEl || !point) return;
+    rulerEl.hidden = false;
+    rulerEl.style.transform = 'translateY(' + Math.round(point.clientY - rulerEl.offsetHeight / 2) + 'px)';
+  }
+  function applyRuler(on) {
+    if (on && !rulerEl) {
+      rulerEl = el('div', { class: 'reading-ruler', 'aria-hidden': 'true' });
+      rulerEl.hidden = true;
+      document.body.appendChild(rulerEl);
+      document.addEventListener('pointermove', moveRuler, { passive: true });
+      document.addEventListener('touchmove', moveRuler, { passive: true });
+    } else if (!on && rulerEl) {
+      document.removeEventListener('pointermove', moveRuler);
+      document.removeEventListener('touchmove', moveRuler);
+      rulerEl.remove();
+      rulerEl = null;
+    }
+  }
+
+  function applyReading() {
+    root.classList.toggle('dyslexia', !!settings.dyslexia);
+    if (settings.dyslexia) loadDyslexiaFont();
+    TEXT_SIZES.forEach(function (t) { root.classList.toggle('text-' + t.id, t.id !== 'm' && settings.textSize === t.id); });
+    applyRuler(!!settings.ruler);
+  }
+
   applyContrast();
   applyMotion();
+  applyReading();
 
   /* ---------- Utilidades de diálogo ---------- */
 
@@ -129,6 +174,25 @@
       body.appendChild(switchRow('set-alerts', 'Avisos de ofertas parecidas', 'Te avisamos cuando una evaluación se parece a otra que ya guardaste.', settings.alerts !== false, function (v) {
         settings.alerts = v; save(); announce(v ? 'Avisos activados' : 'Avisos desactivados');
       }));
+
+      var reading = el('fieldset', { class: 'setting-fieldset', style: 'margin-top: var(--space-lg);' }, el('legend', { text: 'Lectura' }));
+      reading.appendChild(switchRow('set-dyslexia', 'Modo dislexia', 'Letra más legible, más espacio entre letras y líneas, y sin cursivas.', !!settings.dyslexia, function (v) {
+        settings.dyslexia = v; save(); applyReading(); announce(v ? 'Modo dislexia activado' : 'Modo dislexia desactivado');
+      }));
+      var sizes = el('div', { class: 'choices', role: 'radiogroup', 'aria-labelledby': 'set-size-label' });
+      TEXT_SIZES.forEach(function (t) {
+        var input = el('input', { type: 'radio', name: 'text-size', value: t.id, 'aria-label': t.name });
+        input.checked = (settings.textSize || 'm') === t.id;
+        input.addEventListener('change', function () { settings.textSize = t.id; save(); applyReading(); announce(t.name); });
+        sizes.appendChild(el('label', { class: 'choice' }, input, el('span', { 'aria-hidden': 'true', text: t.label })));
+      });
+      reading.appendChild(el('div', { class: 'setting-row setting-row-wrap' },
+        el('div', {}, el('p', { class: 'setting-label', id: 'set-size-label', text: 'Tamaño del texto' }), el('p', { class: 'caption', text: 'Agranda o reduce todo el sitio.' })),
+        sizes));
+      reading.appendChild(switchRow('set-ruler', 'Guía de lectura', 'Resalta la línea donde está el cursor o el dedo para no perderte al leer.', !!settings.ruler, function (v) {
+        settings.ruler = v; save(); applyReading(); announce(v ? 'Guía de lectura activada' : 'Guía de lectura desactivada');
+      }));
+      body.appendChild(reading);
 
       /* App instalable (PWA): en Android y escritorio abre el instalador; en iPhone explica cómo agregarla */
       var Install = window.InvestCheckInstall;
