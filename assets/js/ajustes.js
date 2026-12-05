@@ -1,6 +1,6 @@
 /* InvestCheck — ajustes y apoyo transversal a todas las páginas.
    US30 lector de pantalla (región de avisos), US31 alto contraste, US32 reducir movimiento,
-   US33 tutorial, US25 aviso de recordatorios, US42/US43 idioma, US45 encuesta breve.
+   US33 tutorial, US25 aviso de recordatorios, US42 idioma, US45 encuesta breve.
    Todo se guarda en localStorage de este navegador. */
 (function () {
   'use strict';
@@ -39,6 +39,8 @@
   var settings = Object.assign({ contrast: false, motion: !!prefersReduced, lang: 'es', alerts: true, dyslexia: false, textSize: 'm', ruler: false, theme: 'light' }, store.get(SETTINGS_KEY, {}));
 
   function save() { store.set(SETTINGS_KEY, settings); }
+  // Idiomas disponibles: español e inglés (un idioma guardado que ya no existe vuelve a español)
+  if (settings.lang !== 'es' && settings.lang !== 'en') { settings.lang = 'es'; save(); }
 
   /* ---------- Región de avisos para lector de pantalla (US30) ---------- */
 
@@ -183,9 +185,7 @@
       });
       langs.appendChild(choices);
       langs.appendChild(el('p', { class: 'caption', style: 'margin-top: var(--space-sm);', 'data-no-i18n': '',
-        text: settings.lang === 'qu'
-          ? 'Quechua (beta): solo hay unos pocos términos traducidos. Un hablante de quechua debe revisarlos antes de la versión final.'
-          : (settings.lang === 'en' ? 'English covers the navigation, the check flow and the main pages. Anything not translated stays in Spanish.' : '') }));
+        text: settings.lang === 'en' ? 'English covers the navigation, the check flow and the main pages. Anything not translated stays in Spanish.' : '' }));
       body.appendChild(langs);
 
       var themes = el('div', { class: 'choices', role: 'radiogroup', 'aria-labelledby': 'set-theme-label' });

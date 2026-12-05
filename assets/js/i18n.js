@@ -1,7 +1,6 @@
-/* InvestCheck — idiomas (US42 inglés, US43 quechua).
+/* InvestCheck — idiomas (US42 inglés).
    El texto base está en español. Se traduce por coincidencia exacta de cada texto; lo que no esté en el
-   diccionario se queda en español. Así nunca se muestra un texto roto ni inventado.
-   QUECHUA: es una versión beta con pocos términos. Debe revisarla un hablante de quechua antes de publicarla. */
+   diccionario se queda en español. Así nunca se muestra un texto roto ni inventado. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.InvestCheckI18n = factory();
@@ -10,8 +9,7 @@
 
   var LANGS = [
     { code: 'es', label: 'Español (Perú)' },
-    { code: 'en', label: 'English' },
-    { code: 'qu', label: 'Quechua (beta)' }
+    { code: 'en', label: 'English' }
   ];
 
   var EN = {
@@ -115,14 +113,7 @@
     'Comenzar': 'Get started'
   };
 
-  /* Quechua beta: solo términos de uso común. Pendiente de revisión por un hablante. */
-  var QU = {
-    'Aprende': 'Yachay',
-    'Ayuda': 'Yanapay',
-    'Idioma': 'Simi'
-  };
-
-  var DICT = { en: EN, qu: QU };
+  var DICT = { en: EN };
 
   function translate(text, lang) {
     var d = DICT[lang];
@@ -180,7 +171,7 @@
   function setLang(lang) {
     if (!DICT[lang] && lang !== 'es') lang = 'es';
     current = lang;
-    document.documentElement.lang = lang === 'qu' ? 'qu' : lang;
+    document.documentElement.lang = lang;
     if (observer) observer.disconnect();
     apply(document.body, lang);
     if (lang !== 'es') watch();
