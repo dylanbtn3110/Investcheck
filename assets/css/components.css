@@ -485,3 +485,30 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   .flip-ready .flip-face { grid-area: auto; backface-visibility: visible; }
   .flip-ready .flip-back { transform: none; }
 }
+
+/* ---------- Pasarela de pago en modo de prueba ---------- */
+.form-error { padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-risk-high); border-radius: var(--radius-control); background: var(--color-white); color: var(--color-risk-high); font-weight: var(--weight-semibold); font-size: var(--text-label); line-height: var(--leading-label); }
+.form-error[hidden] { display: none; }
+.test-mode { margin-bottom: var(--space-lg); }
+.pay-layout { display: grid; gap: var(--gutter); align-items: start; }
+@media (min-width: 1024px) {
+  .pay-layout { grid-template-columns: 1.2fr 0.8fr; }
+  .test-cards { position: sticky; top: calc(var(--header-height) + var(--space-md)); }
+}
+.pay-row { display: grid; gap: var(--space-md); grid-template-columns: 1fr 1fr; }
+.pay-secure { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); }
+.test-card-list { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.test-card-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid #cfdcff; }
+.test-card-list strong { display: block; font-family: var(--font-mono); font-size: var(--text-label); color: var(--color-ink); }
+.test-card-list .caption { display: block; }
+.pay-result { display: grid; gap: var(--space-md); justify-items: start; }
+.pay-result-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--color-surface-tint); color: var(--color-secondary); }
+.pay-result-icon .icon { font-size: 2rem; width: 2rem; height: 2rem; }
+.pay-result.is-error .pay-result-icon { color: var(--color-risk-high); background: var(--color-white); border: 1px solid var(--color-gray-300); }
+.receipt { display: grid; gap: var(--space-xs); width: 100%; margin: 0; padding: var(--space-md); border: 1px dashed var(--color-gray-300); border-radius: var(--radius-control); font-size: var(--text-label); line-height: var(--leading-label); }
+.receipt div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+.receipt dt { color: var(--color-gray-600); }
+.receipt dd { margin: 0; font-weight: var(--weight-semibold); color: var(--color-ink); overflow-wrap: anywhere; }
+@media print {
+  .test-cards { display: none !important; }
+}

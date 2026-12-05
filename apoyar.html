@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apoya el proyecto · InvestCheck</title>
+  <meta name="description" content="InvestCheck es gratis. Si te sirvió, puedes apoyar al equipo. Pasarela de pago en modo de prueba.">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta property="og:title" content="Apoya el proyecto · InvestCheck">
+  <meta property="og:description" content="InvestCheck es gratis. Si te sirvió, puedes apoyar al equipo. Pasarela de pago en modo de prueba.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="InvestCheck, inicio">
+      <img src="assets/img/isotipo.svg" alt="" width="32" height="32">
+      <span>Invest<strong>Check</strong></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="evaluar.html">Evaluar oferta</a></li>
+        <li><a href="aprende.html">Aprende</a></li>
+        <li><a href="senales.html">Señales de alerta</a></li>
+        <li><a href="verificar.html">Verificar emisor</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="ayuda.html">Centro de ayuda</a></li>
+      </ul>
+    </nav>
+    <a class="btn header-cta" href="evaluar.html">Iniciar<span class="long">&nbsp;evaluación</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+      <span class="icon" aria-hidden="true">menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="container page-head">
+  <p class="eyebrow">Apoya el proyecto</p>
+  <h1 style="margin-top: var(--space-sm);">Apoya a InvestCheck</h1>
+  <p class="lead">InvestCheck es y seguirá siendo gratis. Si te sirvió, puedes apoyar al equipo con un aporte.</p>
+</div>
+
+<section class="section" style="padding-top: var(--space-md);" aria-label="Pago">
+  <div class="container">
+    <div class="note test-mode">
+      <span class="icon" aria-hidden="true">science</span>
+      <p><strong>Modo de prueba.</strong> Esta pasarela es una simulación del proyecto académico: no se cobra nada y el número de tarjeta no sale de tu navegador. Usa solo las tarjetas de prueba de esta página, nunca tu tarjeta real.</p>
+    </div>
+
+    <div class="pay-layout">
+      <div>
+        <form class="card form-grid" id="form-pago" novalidate>
+          <fieldset class="field" id="pay-amount-field" data-field="amount">
+            <legend>¿Con cuánto quieres apoyar?</legend>
+            <div class="choices" role="group">
+              <label class="choice"><input type="radio" name="monto" value="5"><span>S/ 5</span></label>
+              <label class="choice"><input type="radio" name="monto" value="10" checked><span>S/ 10</span></label>
+              <label class="choice"><input type="radio" name="monto" value="20"><span>S/ 20</span></label>
+              <label class="choice"><input type="radio" name="monto" value="otro"><span>Otro monto</span></label>
+            </div>
+            <div class="input-group" id="pay-other-wrap" hidden style="margin-top: var(--space-sm);">
+              <span class="prefix" aria-hidden="true">S/</span>
+              <input class="control" id="pay-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Otro monto en soles" placeholder="15.00">
+            </div>
+            <p class="error-msg" id="pay-amount-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Elige un monto.</span></p>
+          </fieldset>
+
+          <h2 class="t-h3">Datos de la tarjeta</h2>
+          <div class="field" data-field="name">
+            <label for="pay-name">Nombre como aparece en la tarjeta</label>
+            <input class="control" id="pay-name" type="text" maxlength="60" autocomplete="off" aria-describedby="pay-name-error">
+            <p class="error-msg" id="pay-name-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe el nombre.</span></p>
+          </div>
+          <div class="field" data-field="card">
+            <label for="pay-card">Número de tarjeta</label>
+            <input class="control" id="pay-card" type="text" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="4242 4242 4242 4242" aria-describedby="pay-card-brand pay-card-error">
+            <p class="hint" id="pay-card-brand" aria-live="polite"></p>
+            <p class="error-msg" id="pay-card-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Revisa el número.</span></p>
+          </div>
+          <div class="pay-row">
+            <div class="field" data-field="expiry">
+              <label for="pay-exp">Vencimiento</label>
+              <input class="control" id="pay-exp" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/AA" aria-describedby="pay-exp-error">
+              <p class="error-msg" id="pay-exp-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Revisa la fecha.</span></p>
+            </div>
+            <div class="field" data-field="cvv">
+              <label for="pay-cvv">Código de seguridad</label>
+              <input class="control" id="pay-cvv" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="123" aria-describedby="pay-cvv-hint pay-cvv-error">
+              <p class="hint" id="pay-cvv-hint">Los 3 dígitos del reverso.</p>
+              <p class="error-msg" id="pay-cvv-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Revisa el código.</span></p>
+            </div>
+          </div>
+          <div class="field" data-field="email">
+            <label for="pay-email">Correo para el comprobante</label>
+            <input class="control" id="pay-email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="pay-email-error">
+            <p class="error-msg" id="pay-email-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Revisa el correo.</span></p>
+          </div>
+          <p class="form-error" id="pay-error" role="alert" hidden></p>
+          <button class="btn btn-block btn-lg" type="submit" id="pay-submit">Pagar S/ 10.00</button>
+          <p class="caption pay-secure"><span class="icon icon-sm" aria-hidden="true">lock</span>Pago de prueba. No guardamos los datos de la tarjeta.</p>
+        </form>
+        <div id="pago-resultado" hidden></div>
+      </div>
+
+      <aside class="card card-tint test-cards" aria-labelledby="tarjetas-title">
+        <h2 class="t-h3" id="tarjetas-title">Tarjetas de prueba</h2>
+        <p class="caption" style="margin-top: var(--space-xs);">Usa cualquier nombre, una fecha futura (por ejemplo 12/30) y cualquier código de 3 dígitos.</p>
+        <ul class="test-card-list">
+          <li><div><strong>4242 4242 4242 4242</strong><span class="caption">Visa · pago aprobado</span></div><button type="button" class="btn btn-tertiary" data-card="4242424242424242" aria-label="Usar la tarjeta Visa que aprueba el pago">Usar</button></li>
+          <li><div><strong>5555 5555 5555 4444</strong><span class="caption">Mastercard · pago aprobado</span></div><button type="button" class="btn btn-tertiary" data-card="5555555555554444" aria-label="Usar la tarjeta Mastercard que aprueba el pago">Usar</button></li>
+          <li><div><strong>4000 0000 0000 3220</strong><span class="caption">Visa · pide verificación del banco (código 123456)</span></div><button type="button" class="btn btn-tertiary" data-card="4000000000003220" aria-label="Usar la tarjeta que pide verificación del banco">Usar</button></li>
+          <li><div><strong>4000 0000 0000 0002</strong><span class="caption">Visa · pago rechazado</span></div><button type="button" class="btn btn-tertiary" data-card="4000000000000002" aria-label="Usar la tarjeta que rechaza el pago">Usar</button></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="dialog" id="dialog-3ds" aria-labelledby="tds-title" aria-describedby="tds-text">
+  <form id="form-3ds" novalidate>
+    <h2 id="tds-title">Verificación de tu banco</h2>
+    <p class="muted" id="tds-text">Tu banco pide confirmar este pago con un código. En modo de prueba, el código es 123456.</p>
+    <div class="field" style="margin-top: var(--space-md);">
+      <label for="tds-code">Código de verificación</label>
+      <input class="control" id="tds-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="tds-code-error">
+      <p class="error-msg" id="tds-code-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Escribe los 6 dígitos.</span></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-tertiary" id="tds-cancelar">Cancelar pago</button>
+      <button type="submit" class="btn">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="InvestCheck, inicio">
+          <img src="assets/img/isotipo-negativo.svg" alt="" width="32" height="32">
+          <span>Invest<strong>Check</strong></span>
+        </a>
+        <p style="margin-top: var(--space-md); max-width: 28rem;">Revisa antes de invertir. Una plataforma educativa para entender el riesgo de una oferta antes de comprometer tu dinero.</p>
+      </div>
+      <div>
+        <h2>Plataforma</h2>
+        <ul>
+          <li><a href="evaluar.html">Evaluar oferta</a></li>
+          <li><a href="aprende.html">Aprende</a></li>
+          <li><a href="senales.html">Señales de alerta</a></li>
+          <li><a href="verificar.html">Verificar emisor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Proyecto</h2>
+        <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="ayuda.html">Centro de ayuda</a></li>
+          <li><a href="ayuda.html#soporte">Contacto</a></li>
+          <li><a href="apoyar.html">Apoya el proyecto</a></li>
+          <li><a href="https://github.com/dylanbtn3110/Investcheck" rel="noopener">Código en GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>InvestCheck es educativa. No es un bróker, no recomienda invertir ni dejar de invertir y no reemplaza a un asesor regulado. Tus respuestas se guardan solo en tu navegador.</p>
+      <p style="margin-top: var(--space-sm);">Proyecto académico · Universidad Peruana de Ciencias Aplicadas · 1ASI0385 IHC y Tecnologías Móviles · 2026-10</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/risk.js" defer></script>
+<script src="assets/js/verificar.js" defer></script>
+<script src="assets/js/extras-core.js" defer></script>
+<script src="assets/js/ajustes.js" defer></script>
+<script src="assets/js/pago-core.js" defer></script>
+<script src="assets/js/pago.js" defer></script>
+</body>
+</html>
