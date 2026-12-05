@@ -563,3 +563,23 @@ details.assistant[open] .chevron { transform: rotate(180deg); }
 @media print {
   details.assistant { display: none !important; }
 }
+
+/* ---------- Menú en escritorio sin cortes de línea ---------- */
+/* Los enlaces no se parten en dos líneas; la cuenta se muestra solo como ícono (con nombre accesible
+   y tooltip) y el logo, Ajustes y el botón principal no se encogen (objetivo táctil de 44 px) */
+@media (min-width: 1024px) {
+  .brand { flex: none; margin-right: var(--space-lg); }
+  .settings-btn, .header-cta { flex: none; }
+  .site-nav a { white-space: nowrap; }
+  .site-nav ul { gap: var(--space-md); }
+  .nav-account .icon { font-size: 1.5rem; width: 1.5rem; height: 1.5rem; }
+  .nav-account-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .brand { margin-right: var(--space-md); }
+  .header-cta .long { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1280px) {
+  .site-nav ul { gap: var(--space-lg); }
+  .brand { margin-right: var(--space-xl); }
+}
