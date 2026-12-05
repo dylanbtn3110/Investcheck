@@ -1,4 +1,4 @@
-/* InvestCheck — comportamiento común: menú móvil y almacenamiento seguro */
+/* InvestCheck — comportamiento común: menú móvil, almacenamiento seguro y app instalable (PWA) */
 (function () {
   'use strict';
 
@@ -49,4 +49,36 @@
       if (e.target.closest('a')) setOpen(false);
     });
   }
+
+  /* ---------- App instalable y uso sin conexión (PWA) ---------- */
+
+  var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && secure) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* el sitio funciona igual sin él */ });
+    });
+  }
+
+  var installEvent = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+    document.dispatchEvent(new CustomEvent('investcheck:installable'));
+  });
+  window.addEventListener('appinstalled', function () { installEvent = null; });
+
+  window.InvestCheckInstall = {
+    available: function () { return !!installEvent; },
+    installed: function () {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    },
+    isIOS: function () { return /iphone|ipad|ipod/i.test(navigator.userAgent); },
+    prompt: function () {
+      if (!installEvent) return Promise.resolve(false);
+      var ev = installEvent;
+      installEvent = null;
+      ev.prompt();
+      return ev.userChoice.then(function (c) { return c && c.outcome === 'accepted'; }, function () { return false; });
+    }
+  };
 })();

@@ -130,6 +130,23 @@
         settings.alerts = v; save(); announce(v ? 'Avisos activados' : 'Avisos desactivados');
       }));
 
+      /* App instalable (PWA): en Android y escritorio abre el instalador; en iPhone explica cómo agregarla */
+      var Install = window.InvestCheckInstall;
+      if (Install && !Install.installed()) {
+        var canPrompt = Install.available();
+        var installHint = canPrompt
+          ? 'Agrega InvestCheck a tu pantalla de inicio. También funciona sin conexión.'
+          : (Install.isIOS() ? 'En iPhone: toca Compartir y luego “Agregar a inicio”.' : 'Desde el menú del navegador: “Instalar aplicación” o “Agregar a la pantalla de inicio”.');
+        var installRow = el('div', { class: 'setting-row' },
+          el('div', {}, el('p', { class: 'setting-label', text: 'Instalar la app' }), el('p', { class: 'caption', text: installHint })));
+        if (canPrompt) {
+          installRow.appendChild(el('button', { type: 'button', class: 'btn btn-secondary', onclick: function () {
+            Install.prompt().then(function (ok) { announce(ok ? 'InvestCheck se instaló' : 'Instalación cancelada'); render(); });
+          } }, icon('install_mobile', 'icon-sm'), 'Instalar'));
+        }
+        body.appendChild(installRow);
+      }
+
       body.appendChild(el('div', { class: 'btn-row', style: 'margin-top: var(--space-lg);' },
         el('button', { type: 'button', class: 'btn btn-secondary', onclick: function () { d.close(); showTutorial(true); } }, icon('play_circle', 'icon-sm'), 'Ver tutorial'),
         el('a', { class: 'btn btn-tertiary', href: 'ayuda.html' }, icon('help', 'icon-sm'), 'Centro de ayuda')
@@ -140,6 +157,8 @@
       if (I18n) I18n.apply(body, settings.lang);
     }
     render();
+    // El navegador avisa que la app es instalable un poco después de cargar la página
+    document.addEventListener('investcheck:installable', render);
     return d;
   }
 
