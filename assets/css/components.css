@@ -602,23 +602,23 @@ html.dyslexia .icon { letter-spacing: normal; word-spacing: normal; }
   background: rgb(29 78 216 / 10%); border-top: 2px solid rgb(29 78 216 / 45%); border-bottom: 2px solid rgb(29 78 216 / 45%);
 }
 @media print { .reading-ruler { display: none !important; } }
-/* Con texto grande, el escritorio usa el menú desplegable del móvil para que nada se desborde */
+/* Con texto grande o en quechua (palabras más largas), el escritorio usa el menú desplegable del móvil para que nada se desborde */
 @media (min-width: 1024px) {
-  :is(html.text-l, html.text-xl) .nav-toggle { display: inline-flex; }
-  :is(html.text-l, html.text-xl) .brand { margin-right: auto; }
-  :is(html.text-l, html.text-xl) .site-nav {
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .nav-toggle { display: inline-flex; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .brand { margin-right: auto; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .site-nav {
     position: absolute; left: 0; right: 0; top: var(--header-height); height: auto; margin-right: 0; display: none;
     background: var(--color-white); border-bottom: 1px solid var(--color-gray-100); box-shadow: var(--elevation-1);
     padding: var(--space-sm) var(--margin-side) var(--space-md);
   }
-  :is(html.text-l, html.text-xl) .site-nav.is-open { display: block; }
-  :is(html.text-l, html.text-xl) .site-nav ul { display: grid; gap: var(--space-sm); height: auto; }
-  :is(html.text-l, html.text-xl) .site-nav li { height: auto; display: block; }
-  :is(html.text-l, html.text-xl) .site-nav a {
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .site-nav.is-open { display: block; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .site-nav ul { display: grid; gap: var(--space-sm); height: auto; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .site-nav li { height: auto; display: block; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .site-nav a {
     height: auto; min-height: var(--target-min); padding: 0 var(--space-md); border-radius: var(--radius-control);
     border-bottom: 0; margin-bottom: 0;
   }
-  :is(html.text-l, html.text-xl) .nav-account-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+  :is(html.text-l, html.text-xl, html[lang="qu"]) .nav-account-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
 }
 
 /* ---------- Escuchar: lectura en voz alta de lecciones, señales y preguntas ---------- */

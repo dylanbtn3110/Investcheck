@@ -96,13 +96,13 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo completo.
 Además del flujo de evaluación, el sitio incluye (todo en el navegador, sin servidor):
 
 - Evaluar: aviso de oferta parecida, comparar evaluaciones, recordatorios con fecha límite, exportar el historial (CSV o PDF), calificar el resultado y encuesta breve.
-- Ajustes: alto contraste, reducir movimiento, idioma (español e inglés), avisos y tutorial.
+- Ajustes: alto contraste, reducir movimiento, idioma (español, inglés y quechua sureño), avisos y tutorial.
 - Centro de ayuda (`ayuda.html`): buscador de preguntas y formulario de soporte.
 - Aprende: pestaña “Casos recientes” con fuentes oficiales de la SMV y la SBS.
 - Señales de alerta: compartir una señal (enlace o imagen).
 - Verificar emisor: escaneo de QR con RUC, búsqueda por nombre en la SUNAT y enlace a las sanciones de la SMV.
 
-No se implementan US26 (necesita servidor), US43 (quechua: requiere la traducción y revisión de un hablante nativo) ni las historias de visión a futuro (US41, US49, US50).
+No se implementan US26 (necesita servidor) ni las historias de visión a futuro (US41, US49, US50). El quechua (variante sureña Cusco-Collao) cubre el menú, la evaluación, el resultado, Aprende, Verificar, Ajustes y Ayuda; conviene que lo revise un hablante nativo.
 
 ## Funciones agregadas a pedido del docente
 

@@ -32,6 +32,8 @@ const { chromium } = require('playwright');
   await p.check('input[name=lang][value=en]');
   ok((await p.textContent('.site-nav')).includes('Check an offer'), 'US42 inglés traduce navegación');
   ok((await p.textContent('h1')).includes('Before you invest'), 'US42 inglés traduce título');
+  await p.check('input[name=lang][value=qu]');
+  ok((await p.textContent('.site-nav')).includes('Yachay'), 'US43 quechua beta');
   await p.check('input[name=lang][value=es]');
   ok((await p.textContent('.site-nav')).includes('Evaluar oferta'), 'idioma vuelve a español');
   await p.click('#ajustes-dialog .actions .btn');
