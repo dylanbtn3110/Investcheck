@@ -1,10 +1,15 @@
 {
   "name": "investcheck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "InvestCheck — revisa antes de invertir. Sitio estático sin dependencias.",
+  "description": "InvestCheck — revisa antes de invertir. Sitio estático con funciones opcionales en Netlify.",
   "scripts": {
     "start": "python3 -m http.server 8000",
+    "dev": "npx netlify-cli dev",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
   }
 }
