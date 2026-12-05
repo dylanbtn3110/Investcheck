@@ -29,6 +29,7 @@ var CORE = [
   'assets/js/compartir.js',
   'assets/js/verificar-extras.js',
   'assets/js/voz.js',
+  'assets/js/senales3d.js',
   'assets/img/isotipo.svg',
   'assets/img/isotipo-negativo.svg',
   'assets/img/favicon.svg',

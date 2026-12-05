@@ -158,13 +158,92 @@
       <span class="eyebrow">Señales de alerta</span>
       <h2 id="senales-title">Lo que revisamos en cada oferta</h2>
     </div>
-    <div class="grid grid-3">
-      <a class="card card-link" href="senales.html#rentabilidad"><h3><span class="icon" aria-hidden="true">percent</span>Rentabilidad irreal</h3><p>Ganancias muy por encima de lo que ofrece el sistema formal.</p></a>
-      <a class="card card-link" href="senales.html#regulacion"><h3><span class="icon" aria-hidden="true">account_balance</span>Emisor no regulado</h3><p>La empresa o persona no figura en los registros de la SMV o la SBS.</p></a>
-      <a class="card card-link" href="senales.html#presion"><h3><span class="icon" aria-hidden="true">schedule</span>Presión de tiempo</h3><p>“Solo hoy” o “quedan pocos cupos” para que no verifiques.</p></a>
-      <a class="card card-link" href="senales.html#referidos"><h3><span class="icon" aria-hidden="true">group_add</span>Captación por referidos</h3><p>Ganas más si traes a otras personas. Es una señal de esquema piramidal.</p></a>
-      <a class="card card-link" href="senales.html#garantia"><h3><span class="icon" aria-hidden="true">gpp_maybe</span>Ganancia garantizada</h3><p>Prometen que no hay riesgo. Toda inversión puede perder valor.</p></a>
-      <a class="card card-link" href="senales.html#contrato"><h3><span class="icon" aria-hidden="true">description</span>Sin contrato por escrito</h3><p>Sin documento, no hay condiciones claras ni dónde reclamar.</p></a>
+    <p class="muted flip-hint" hidden>Toca “Qué hacer” para girar cada tarjeta.</p>
+    <div class="grid grid-3 flip-grid">
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">percent</span>Rentabilidad irreal</h3>
+            <p>Ganancias muy por encima de lo que ofrece el sistema formal.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-rentabilidad"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-rentabilidad">
+            <p class="label">Qué hacer · Rentabilidad irreal</p>
+            <p>Pide por escrito de dónde sale la ganancia. Compárala con depósitos a plazo o fondos regulados.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#rentabilidad">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-rentabilidad"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">account_balance</span>Emisor no regulado</h3>
+            <p>La empresa o persona no figura en los registros de la SMV o la SBS.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-regulacion"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-regulacion">
+            <p class="label">Qué hacer · Emisor no regulado</p>
+            <p>Busca el nombre y el RUC en los portales de la SMV y la SBS antes de transferir dinero.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="verificar.html">Cómo verificar</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-regulacion"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">schedule</span>Presión de tiempo</h3>
+            <p>“Solo hoy” o “quedan pocos cupos” para que no verifiques.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-presion"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-presion">
+            <p class="label">Qué hacer · Presión de tiempo</p>
+            <p>Tómate el tiempo que necesites. Si la oferta desaparece porque quieres verificar, esa es una respuesta.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#presion">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-presion"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">group_add</span>Captación por referidos</h3>
+            <p>Ganas más si traes a otras personas. Es una señal de esquema piramidal.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-referidos"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-referidos">
+            <p class="label">Qué hacer · Captación por referidos</p>
+            <p>Pregunta qué producto o servicio se vende. Si la ganancia depende de reclutar, desconfía.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#referidos">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-referidos"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">gpp_maybe</span>Ganancia garantizada</h3>
+            <p>Prometen que no hay riesgo. Toda inversión puede perder valor.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-garantia"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-garantia">
+            <p class="label">Qué hacer · Ganancia garantizada</p>
+            <p>Pide las condiciones por escrito y pregunta qué pasa si algo sale mal.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#garantia">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-garantia"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flip-card">
+        <div class="flip-inner">
+          <div class="card flip-face flip-front">
+            <h3><span class="icon" aria-hidden="true">description</span>Sin contrato por escrito</h3>
+            <p>Sin documento, no hay condiciones claras ni dónde reclamar.</p>
+            <button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-contrato"><span class="icon icon-sm" aria-hidden="true">3d_rotation</span>Qué hacer</button>
+          </div>
+          <div class="card card-tint flip-face flip-back" id="flip-contrato">
+            <p class="label">Qué hacer · Sin contrato por escrito</p>
+            <p>Pide el contrato y léelo completo antes de decidir. Si tienes dudas, consúltalo con alguien de confianza que no gane con tu decisión.</p>
+            <div class="flip-actions"><a class="btn btn-tertiary" href="senales.html#contrato">Ver la señal completa</a><button type="button" class="btn btn-tertiary flip-btn" aria-expanded="false" aria-controls="flip-contrato"><span class="icon icon-sm" aria-hidden="true">undo</span>Volver</button></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -315,5 +394,6 @@
 <script src="assets/js/verificar.js" defer></script>
 <script src="assets/js/extras-core.js" defer></script>
 <script src="assets/js/ajustes.js" defer></script>
+<script src="assets/js/senales3d.js" defer></script>
 </body>
 </html>

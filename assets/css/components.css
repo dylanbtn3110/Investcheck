@@ -455,3 +455,33 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   .settings-btn, dialog.dialog { display: none !important; }
 }
 .compare-table tbody th { background: none; color: var(--color-ink); font-weight: var(--weight-semibold); }
+
+/* ---------- Tarjetas 3D de las señales (inicio) ---------- */
+.flip-hint { margin: calc(-1 * var(--space-md)) 0 var(--space-md); font-size: var(--text-label); }
+.flip-card { perspective: 1200px; }
+.flip-inner { display: grid; height: 100%; }
+.flip-face { display: flex; flex-direction: column; gap: var(--space-sm); }
+.flip-face h3 { display: flex; align-items: center; gap: var(--space-sm); }
+.flip-face h3 .icon { color: var(--color-primary); }
+.flip-face .flip-btn { margin-top: auto; align-self: flex-start; padding-inline: 0; }
+.flip-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-md); margin-top: auto; }
+.flip-actions .btn { padding-inline: 0; }
+/* Sin JavaScript: las dos caras una debajo de otra, sin botones de giro */
+.flip-grid:not(.flip-ready) .flip-btn { display: none; }
+.flip-grid:not(.flip-ready) .flip-inner { gap: var(--space-sm); }
+/* Con JavaScript: giro e inclinación en 3D */
+.flip-ready .flip-inner {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(var(--tilt-y, 0deg) + var(--flip, 0deg)));
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flip-ready .flip-card.is-tilting .flip-inner { transition-duration: 120ms; }
+.flip-ready .flip-card.is-flipped { --flip: 180deg; }
+.flip-ready .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: box-shadow var(--motion-base) var(--motion-ease); }
+.flip-ready .flip-back { transform: rotateY(180deg); }
+.flip-ready .flip-card:hover .flip-face { box-shadow: var(--elevation-2); }
+@media print {
+  .flip-ready .flip-inner { transform: none !important; }
+  .flip-ready .flip-face { grid-area: auto; backface-visibility: visible; }
+  .flip-ready .flip-back { transform: none; }
+}
