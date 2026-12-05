@@ -620,3 +620,9 @@ html.dyslexia .icon { letter-spacing: normal; word-spacing: normal; }
   }
   :is(html.text-l, html.text-xl) .nav-account-label { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
 }
+
+/* ---------- Escuchar: lectura en voz alta de lecciones, señales y preguntas ---------- */
+.listen-btn { padding-inline: 0; min-height: 2.75rem; }
+.accordion-body > .listen-btn:first-child { margin-bottom: var(--space-sm); }
+.accordion-body > .listen-btn:last-child, article.card > .listen-btn { margin-top: var(--space-md); margin-right: var(--space-lg); }
+.listen-btn[aria-pressed="true"] { color: var(--color-risk-high); }

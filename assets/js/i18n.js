@@ -23,6 +23,8 @@
     'Verificar emisor': 'Verify the issuer',
     'Nosotros': 'About us',
     'Ayuda': 'Help',
+    'Escuchar': 'Listen',
+    'Detener': 'Stop',
     'Ajustes': 'Settings',
     'Iniciar evaluación': 'Start check',
     'Iniciar': 'Start',

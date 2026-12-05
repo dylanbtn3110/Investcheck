@@ -31,6 +31,7 @@ var CORE = [
   'assets/js/compartir.js',
   'assets/js/verificar-extras.js',
   'assets/js/voz.js',
+  'assets/js/escuchar.js',
   'assets/js/senales3d.js',
   'assets/js/pago-core.js',
   'assets/js/pago.js',
