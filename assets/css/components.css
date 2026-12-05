@@ -512,3 +512,27 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 @media print {
   .test-cards { display: none !important; }
 }
+
+/* ---------- Cuenta opcional ---------- */
+/* Acceso a la cuenta en el menú */
+.nav-account a { gap: var(--space-xs); }
+.nav-account .icon { font-size: 1.25rem; width: 1.25rem; height: 1.25rem; }
+/* Casilla con texto largo, botón dentro del campo (mostrar contraseña) y enlace-botón */
+.check-row { display: flex; align-items: flex-start; gap: var(--space-sm); font-size: var(--text-label); line-height: var(--leading-label); color: var(--color-ink); cursor: pointer; }
+.check-row input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--color-primary); }
+.field.has-error .check-row input { outline: 2px solid var(--color-risk-high); outline-offset: 2px; }
+.input-btn {
+  flex: none; min-width: 5.5rem; min-height: 3rem; padding: 0 var(--space-md);
+  border: 1px solid var(--color-gray-300); border-left: 0; border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--color-gray-100); color: var(--color-primary); font: inherit; font-weight: var(--weight-semibold); font-size: var(--text-label); cursor: pointer;
+}
+.input-btn:hover { background: #e5eaf1; }
+.input-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.link-btn { display: inline-flex; align-items: center; min-height: var(--target-min); background: none; border: 0; padding: 0; color: var(--color-primary); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; cursor: pointer; }
+/* Página Mi cuenta */
+.account-wrap { max-width: 36rem; display: grid; gap: var(--space-md); }
+.account-wrap [hidden] { display: none !important; }
+#cuenta-panel { display: grid; gap: var(--space-md); }
+.account-id { display: flex; align-items: center; gap: var(--space-md); }
+.account-id .avatar { flex: none; }
+.account-id p { overflow-wrap: anywhere; }

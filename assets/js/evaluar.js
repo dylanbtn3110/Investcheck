@@ -394,6 +394,11 @@
     return btn;
   }
 
+  /* Cuenta opcional: si hay sesión, el historial se copia también a la cuenta */
+  function syncHistory() {
+    if (window.InvestCheckSession) window.InvestCheckSession.queueHistorySync();
+  }
+
   /* ---------- Historial ---------- */
 
   function getHistory() {
@@ -405,10 +410,12 @@
     var h = getHistory();
     h.unshift(entry);
     store.set(HISTORY_KEY, h.slice(0, HISTORY_MAX));
+    syncHistory();
   }
 
   function removeHistory(id) {
     store.set(HISTORY_KEY, getHistory().filter(function (e) { return e.id !== id; }));
+    syncHistory();
   }
 
   function formatDate(iso) {
@@ -466,7 +473,7 @@
 
   historyClear.addEventListener('click', function () {
     confirmAction({ title: '¿Borrar todo el historial?', text: 'Se eliminarán todas tus evaluaciones guardadas en este navegador.', ok: 'Borrar historial' }).then(function (yes) {
-      if (yes) { store.remove(HISTORY_KEY); renderHistory(); }
+      if (yes) { store.remove(HISTORY_KEY); renderHistory(); syncHistory(); }
     });
   });
 
