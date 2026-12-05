@@ -36,7 +36,7 @@
   /* ---------- Ajustes guardados ---------- */
 
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var settings = Object.assign({ contrast: false, motion: !!prefersReduced, lang: 'es', alerts: true, dyslexia: false, textSize: 'm', ruler: false }, store.get(SETTINGS_KEY, {}));
+  var settings = Object.assign({ contrast: false, motion: !!prefersReduced, lang: 'es', alerts: true, dyslexia: false, textSize: 'm', ruler: false, theme: 'light' }, store.get(SETTINGS_KEY, {}));
 
   function save() { store.set(SETTINGS_KEY, settings); }
 
@@ -108,9 +108,31 @@
     applyRuler(!!settings.ruler);
   }
 
+  /* ---------- Tema: claro, oscuro o según el sistema ---------- */
+
+  var THEMES = [
+    { id: 'light', label: 'Claro', icon: 'light_mode' },
+    { id: 'dark', label: 'Oscuro', icon: 'dark_mode' },
+    { id: 'system', label: 'Sistema', icon: 'contrast' }
+  ];
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function applyTheme() {
+    var dark = settings.theme === 'dark' || (settings.theme === 'system' && !!(darkQuery && darkQuery.matches));
+    root.classList.toggle('dark', dark);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0B1220' : '#1D4ED8');
+  }
+  if (darkQuery) {
+    var onSystemTheme = function () { if (settings.theme === 'system') applyTheme(); };
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemTheme);
+    else if (darkQuery.addListener) darkQuery.addListener(onSystemTheme);
+  }
+
   applyContrast();
   applyMotion();
   applyReading();
+  applyTheme();
 
   /* ---------- Utilidades de diálogo ---------- */
 
@@ -165,6 +187,17 @@
           ? 'Quechua (beta): solo hay unos pocos términos traducidos. Un hablante de quechua debe revisarlos antes de la versión final.'
           : (settings.lang === 'en' ? 'English covers the navigation, the check flow and the main pages. Anything not translated stays in Spanish.' : '') }));
       body.appendChild(langs);
+
+      var themes = el('div', { class: 'choices', role: 'radiogroup', 'aria-labelledby': 'set-theme-label' });
+      THEMES.forEach(function (t) {
+        var input = el('input', { type: 'radio', name: 'theme', value: t.id });
+        input.checked = (settings.theme || 'light') === t.id;
+        input.addEventListener('change', function () { settings.theme = t.id; save(); applyTheme(); announce('Tema ' + t.label.toLowerCase()); });
+        themes.appendChild(el('label', { class: 'choice' }, input, el('span', {}, el('span', { class: 'icon icon-sm', 'aria-hidden': 'true', text: t.icon }), ' ' + t.label)));
+      });
+      body.appendChild(el('div', { class: 'setting-row setting-row-wrap' },
+        el('div', {}, el('p', { class: 'setting-label', id: 'set-theme-label', text: 'Tema' }), el('p', { class: 'caption', text: 'El modo oscuro cansa menos la vista de noche. “Sistema” sigue la configuración de tu equipo.' })),
+        themes));
 
       body.appendChild(switchRow('set-contrast', 'Alto contraste', 'Mejora la lectura con colores más intensos (contraste mínimo 7:1).', settings.contrast, function (v) {
         settings.contrast = v; save(); applyContrast(); announce(v ? 'Alto contraste activado' : 'Alto contraste desactivado');

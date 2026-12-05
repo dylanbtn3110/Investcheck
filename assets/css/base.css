@@ -30,7 +30,7 @@ button { cursor: pointer; }
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
-  color: var(--color-primary-dark);
+  color: var(--color-heading);
   letter-spacing: -0.01em;
 }
 .t-display { font-size: 2.25rem; line-height: 2.75rem; font-weight: var(--weight-extrabold); letter-spacing: -0.02em; }
@@ -68,7 +68,7 @@ a:hover { color: var(--color-primary-hover); }
   outline-offset: 2px;
   border-radius: var(--radius-badge);
 }
-.on-dark :focus-visible { outline-color: var(--color-white); }
+.on-dark :focus-visible { outline-color: var(--color-on-dark); }
 
 /* Layout */
 .container {
@@ -92,7 +92,7 @@ a:hover { color: var(--color-primary-hover); }
 .skip-link {
   position: absolute; left: var(--space-md); top: -4rem; z-index: 100;
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-primary-dark); color: var(--color-white);
+  background: var(--color-primary-dark); color: var(--color-on-dark);
   border-radius: var(--radius-control); text-decoration: none;
 }
 .skip-link:focus { top: var(--space-sm); }

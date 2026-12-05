@@ -7,6 +7,7 @@
   --color-primary: #1d4ed8;        /* Azul Confianza · acciones principales */
   --color-primary-hover: #1e40af;  /* Hover de botones */
   --color-primary-dark: #0b1b3f;   /* Azul Noche · títulos, header, fondos de marca */
+  --color-heading: #0b1b3f;        /* Títulos y marca (Azul Noche como texto) */
   --color-secondary: #0f766e;      /* Verde Verificado · progreso, lección completada */
   --color-surface-tint: #eff4ff;   /* Azul Niebla · tarjetas destacadas y notas */
   --color-primary-on-dark: #93b4ff; /* Primario aclarado para fondos oscuros */
@@ -25,6 +26,11 @@
   --color-gray-300: #cbd5e1;       /* Bordes de campos */
   --color-gray-100: #f1f5f9;       /* Separadores y fondos */
   --color-white: #ffffff;          /* Superficie base */
+  --color-gray-200: #e5eaf1;       /* Fondo al pasar el mouse */
+  --color-on-primary: #ffffff;     /* Texto sobre botones y fondos de color */
+  --color-on-dark: #ffffff;        /* Texto sobre Azul Noche (pie, tarjetas oscuras, tablas) */
+  --color-tint-border: #cfdcff;    /* Borde de tarjetas y notas Azul Niebla */
+  --color-tint-hover: #dfe9ff;     /* Azul Niebla al pasar el mouse */
 
   /* Tipografía */
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
