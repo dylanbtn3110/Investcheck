@@ -83,6 +83,11 @@
     '¿Te fue útil este resultado?': 'Was this result useful?',
     'Enviar': 'Send',
     'Gracias por tu opinión.': 'Thanks for your feedback.',
+    "Recibe este resumen en tu correo": "Get this summary by email",
+    "Te enviamos el nivel de riesgo, las señales y qué verificar. No guardamos tu correo.": "We send you the risk level, the signs and what to verify. We do not store your email.",
+    "Tu correo": "Your email",
+    "Enviar a mi correo": "Send to my email",
+    "Enviando…": "Sending…",
     /* Aprende */
     'Entiende los términos antes de decidir': 'Understand the terms before you decide',
     'Tu avance': 'Your progress',
@@ -307,6 +312,12 @@
     "Pide el contrato y léelo completo antes de transferir dinero.": "Contratota mañakuy, hinaspa manaraq qullqita apachichkaspa llapanta ñawinchay.",
     "Si tienes dudas, habla con alguien de confianza que no gane con tu decisión o con un asesor autorizado.": "Iskayrayaspaqa, confianzayuq runawan rimay, pichus akllasqaykiwan mana mirachinqachu, utaq kamachisqa asesorwan.",
     "1 = nada útil, 5 = muy útil. Se guarda solo en este navegador.": "1 = mana yanapanchu, 5 = anchata yanapan. Kay navegadorllapim waqaychakun.",
+    /* Resumen por correo */
+    "Recibe este resumen en tu correo": "Kay lluqsisqanta correoykipi chaskiy",
+    "Te enviamos el nivel de riesgo, las señales y qué verificar. No guardamos tu correo.": "Riesgota, unanchakunata, ima qhawanaykitapas apachiyku. Manam correoykita waqaychaykuchu.",
+    "Tu correo": "Correoyki",
+    "Enviar a mi correo": "Correoyman apachiy",
+    "Enviando…": "Apachichkan…",
     /* Ayuda */
     'Escríbenos': 'Qillqamuwayku',
     'Enviar mensaje': 'Willakuyta apachiy',

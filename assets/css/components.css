@@ -674,3 +674,10 @@ html.dark:not(.hc) a.btn-critical:hover, html.dark:not(.hc) .btn-critical:hover 
 html.dark:not(.hc) .reading-ruler { background: rgb(127 164 255 / 12%); border-color: rgb(127 164 255 / 55%); }
 html.dark:not(.hc) .term-pop { box-shadow: 0 8px 24px rgb(0 0 0 / 50%); }
 html.dark:not(.hc) img[src$="isotipo.svg"] { filter: brightness(1.15); }
+
+/* ---------- Resumen por correo ---------- */
+.email-card .control { width: 100%; }
+.email-status:empty { display: none; }
+.email-status { margin: var(--space-md) 0 0; font-size: var(--text-label); line-height: var(--leading-label); font-weight: var(--weight-semibold); }
+.email-status.is-ok { color: var(--color-risk-low); }
+.email-status.is-error { color: var(--color-risk-high); }

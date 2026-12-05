@@ -151,7 +151,7 @@
     status: function () {
       if (!statusPromise) {
         statusPromise = api('api/estado', { timeout: 8000 }).then(function (r) {
-          return r.ok && r.data && r.data.ok ? { cuentas: !!r.data.cuentas, ia: !!r.data.ia } : { cuentas: false, ia: false };
+          return r.ok && r.data && r.data.ok ? { cuentas: !!r.data.cuentas, ia: !!r.data.ia, correo: !!r.data.correo } : { cuentas: false, ia: false, correo: false };
         });
       }
       return statusPromise;

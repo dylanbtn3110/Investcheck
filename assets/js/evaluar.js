@@ -361,12 +361,47 @@
     var disclaimer = el('div', { class: 'note', style: 'margin-top: var(--gutter);' }, icon('info'),
       el('p', { text: 'Este resultado es educativo. No es una recomendación de inversión ni una opinión legal o financiera.' }));
 
-    resultBox.appendChild(el('div', { class: 'result-layout' }, card, el('div', {}, list, verify, similarNote(entry), ratingCard(entry), disclaimer)));
+    resultBox.appendChild(el('div', { class: 'result-layout' }, card, el('div', {}, list, verify, emailCard(entry), similarNote(entry), ratingCard(entry), disclaimer)));
     form.hidden = true;
     resultBox.hidden = false;
     renderHistory();
     document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
     document.getElementById(headingId).focus({ preventScroll: true });
+  }
+
+  /* Envía el resumen al correo de la persona. El servidor recalcula el resultado con las respuestas;
+     solo se muestra si el sitio publicado tiene activo el envío por correo. */
+  function emailCard(entry) {
+    var Session = window.InvestCheckSession;
+    var card = el('form', { class: 'card email-card', style: 'margin-top: var(--gutter);', novalidate: '' });
+    card.hidden = true;
+    if (!Session) return card;
+    var current = Session.get();
+    var input = el('input', { type: 'email', id: 'report-email', class: 'control', autocomplete: 'email', inputmode: 'email', placeholder: 'nombre@gmail.com', 'aria-describedby': 'report-email-hint report-email-status' });
+    if (current && current.user && current.user.email) input.value = current.user.email;
+    var btnText = el('span', { text: 'Enviar a mi correo' });
+    var btn = el('button', { type: 'submit', class: 'btn btn-block' }, icon('mail', 'icon-sm'), btnText);
+    var status = el('p', { id: 'report-email-status', class: 'email-status', role: 'status', 'aria-live': 'polite' });
+    card.appendChild(el('h2', { class: 't-h3', style: 'display:flex; align-items:center; gap: var(--space-sm);' }, icon('forward_to_inbox'), 'Recibe este resumen en tu correo'));
+    card.appendChild(el('p', { class: 'caption', id: 'report-email-hint', style: 'margin-top: var(--space-xs);', text: 'Te enviamos el nivel de riesgo, las señales y qué verificar. No guardamos tu correo.' }));
+    card.appendChild(el('div', { class: 'field', style: 'margin-top: var(--space-md);' }, el('label', { class: 'label', for: 'report-email', text: 'Tu correo' }), input));
+    card.appendChild(el('div', { style: 'margin-top: var(--space-md);' }, btn));
+    card.appendChild(status);
+    function show(text, kind) { status.textContent = text; status.className = 'email-status' + (kind ? ' is-' + kind : ''); }
+    card.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Escribe un correo válido, por ejemplo nombre@gmail.com.', 'error'); input.focus(); return; }
+      btn.disabled = true; btnText.textContent = 'Enviando…'; show('', '');
+      var answers = Object.assign({}, entry.answers, { amount: entry.amount, rate: entry.rate, name: entry.name || '' });
+      Session.api('api/enviar-reporte', { method: 'POST', body: { email: email, answers: answers }, timeout: 20000 }).then(function (r) {
+        btn.disabled = false; btnText.textContent = 'Enviar a mi correo';
+        if (r.ok) { show('Listo. Enviamos el resumen a ' + email + '. Revisa tu bandeja de entrada; si no lo ves en unos minutos, mira en Spam.', 'ok'); return; }
+        show(r.offline ? 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.' : ((r.data && r.data.error) || 'No pudimos enviar el correo. Intenta de nuevo.'), 'error');
+      });
+    });
+    Session.status().then(function (s) { if (s.correo) card.hidden = false; });
+    return card;
   }
 
   /* Interfaz por voz: lee el resultado en voz alta (nivel, señales y qué verificar) */
