@@ -113,4 +113,15 @@ No se implementan US26 (necesita servidor) ni las historias de visión a futuro 
 - **Login y registro (`cuenta.html`, US36–US38):** cuenta opcional con contraseña cifrada con scrypt, sesión firmada que vence en 7 días, bloqueo temporal tras 5 intentos fallidos, historial sincronizado entre dispositivos, cerrar sesión (con opción de borrar los datos del navegador) y eliminar la cuenta.
 - **Pasarela de pago en modo de prueba (`apoyar.html`):** aporte voluntario con validación de tarjeta (Luhn, vencimiento, código), tarjetas de prueba para los caminos aprobado, rechazado y verificación del banco, y comprobante. Una tarjeta real nunca se procesa y el número no sale del navegador.
 
-Pruebas: `npm test` (60 pruebas unitarias: riesgo, RUC, funciones ampliadas, asistente, IA, cuentas y pagos). La prueba de extremo a extremo está en `tests/e2e/e2e.js` y necesita Playwright y un servidor local (`npm start`).
+## Accesibilidad e inclusión
+
+Todo se configura en Ajustes (ícono de controles en el encabezado) y se guarda en el navegador:
+
+- **Modo dislexia:** fuente Atkinson Hyperlegible, más espacio entre letras, palabras y líneas, y sin cursivas.
+- **Tamaño del texto:** A−, A, A+ y A++ escalan todo el sitio; con texto grande el escritorio usa el menú desplegable.
+- **Guía de lectura:** una franja resalta la línea donde está el cursor o el dedo.
+- **Tema:** Claro, Oscuro o Sistema (sigue la configuración del equipo). El alto contraste tiene prioridad.
+- **Escuchar (`escuchar.js`):** cada lección de Aprende, cada señal de alerta y cada pregunta frecuente tiene un botón para oírla en voz alta.
+- **Glosario emergente (`glosario.js`):** la primera vez que aparecen SMV, SBS, SUNAT, RUC, rentabilidad, liquidez, esquema piramidal, emisor, diversificación, comisiones o interés compuesto, se subrayan; al tocarlos se muestra una definición corta (solo en español).
+
+Pruebas: `npm test` (67 pruebas unitarias: riesgo, RUC, funciones ampliadas, asistente, IA, cuentas, pagos y glosario). La prueba de extremo a extremo está en `tests/e2e/e2e.js` y necesita Playwright y un servidor local (`npm start`).
