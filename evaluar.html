@@ -58,6 +58,36 @@
   <div class="container">
     <div style="max-width: 44rem; margin-inline: auto;" id="evaluacion">
 
+      <details class="assistant" id="asistente">
+        <summary>
+          <span class="assistant-icon" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+          <span class="assistant-summary-text">
+            <strong>¿Te llegó la oferta por mensaje?</strong>
+            <span class="caption">Pégala o díctala y el asistente te ayuda a llenar la evaluación.</span>
+          </span>
+          <span class="icon chevron" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="assistant-body">
+          <div class="field" id="asistente-field">
+            <label for="asistente-texto">Mensaje de la oferta</label>
+            <textarea class="control" id="asistente-texto" rows="5" maxlength="4000" aria-describedby="asistente-hint asistente-error" placeholder="Ejemplo: Invierte S/ 5,000 y gana 10 % mensual garantizado. Solo hasta el viernes…"></textarea>
+            <p class="hint" id="asistente-hint">Solo analiza ofertas de inversión. No incluyas nombres, teléfonos ni otros datos personales.</p>
+            <p class="error-msg" id="asistente-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Pega o dicta el mensaje de la oferta.</span></p>
+          </div>
+          <p class="caption" id="asistente-modo" style="margin-top: var(--space-sm);"></p>
+          <label class="check-row" id="asistente-ia-row" hidden>
+            <input type="checkbox" id="asistente-ia" checked>
+            <span>Analizar con IA. El texto se envía a un servicio de IA externo solo para este análisis y no se guarda.</span>
+          </label>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn" id="asistente-analizar"><span class="icon icon-sm" aria-hidden="true">search_insights</span>Analizar mensaje</button>
+            <button type="button" class="btn btn-secondary" id="asistente-dictar" aria-pressed="false" hidden><span class="icon icon-sm" aria-hidden="true">mic</span><span class="label">Dictar</span></button>
+          </div>
+          <p class="caption" id="asistente-estado" role="status" aria-live="polite" style="margin-top: var(--space-sm);"></p>
+          <div id="asistente-resultado"></div>
+        </div>
+      </details>
+
       <div class="note" id="draft-note" hidden style="margin-bottom: var(--space-lg);">
         <span class="icon" aria-hidden="true">history</span>
         <div>
@@ -245,6 +275,8 @@
 <script src="assets/js/extras-core.js" defer></script>
 <script src="assets/js/ajustes.js" defer></script>
 <script src="assets/js/voz.js" defer></script>
+<script src="assets/js/asistente-core.js" defer></script>
 <script src="assets/js/evaluar.js" defer></script>
+<script src="assets/js/asistente.js" defer></script>
 </body>
 </html>

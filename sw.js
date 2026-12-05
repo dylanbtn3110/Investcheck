@@ -35,6 +35,8 @@ var CORE = [
   'assets/js/pago-core.js',
   'assets/js/pago.js',
   'assets/js/cuenta.js',
+  'assets/js/asistente-core.js',
+  'assets/js/asistente.js',
   'assets/img/isotipo.svg',
   'assets/img/isotipo-negativo.svg',
   'assets/img/favicon.svg',

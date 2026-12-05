@@ -751,6 +751,30 @@
     if (compareRoot && h.length < 2) compareRoot.textContent = '';
   }
 
+  /* ---------- Asistente: llena el formulario para que la persona revise cada respuesta ---------- */
+
+  window.InvestCheckWizard = {
+    fill: function (proposed) {
+      var current = readAnswers();
+      var merged = {};
+      Object.keys(current).forEach(function (k) {
+        merged[k] = proposed && proposed[k] ? String(proposed[k]) : current[k];
+      });
+      if (!resultBox.hidden) { resultBox.hidden = true; form.hidden = false; }
+      fillAnswers(merged);
+      Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (f) { f.classList.remove('has-error'); });
+      // Va al primer paso con una respuesta pendiente; si no falta nada, a la revisión final
+      var target = 4;
+      for (var n = 1; n <= 4; n++) {
+        var pending = STEP_FIELDS[n].some(function (f) { return f !== 'ruc' && !merged[f]; });
+        if (pending) { target = n; break; }
+      }
+      goTo(target, true);
+      document.getElementById('evaluacion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return target;
+    }
+  };
+
   /* ---------- Inicio ---------- */
 
   if (!restoreDraft()) goTo(1, false);
