@@ -62,7 +62,7 @@
 
   function signalRegulacion(a) {
     if (a.registered === 'si') {
-      return { status: 'ok', title: 'Figura en registros oficiales', detail: 'Dices que figura en la SMV o la SBS. Compruébalo tú en el registro oficial.' };
+      return { status: 'ok', verify: true, title: 'Figura en registros oficiales', detail: 'Dices que figura en la SMV o la SBS. Compruébalo tú en el registro oficial.' };
     }
     if (a.registered === 'no') {
       return { status: 'alert', title: 'No regulada', detail: 'No figura en SMV ni SBS. Solo las entidades autorizadas pueden captar dinero del público.' };
@@ -77,7 +77,7 @@
   }
 
   function signalContrato(a) {
-    if (a.contract === 'si') return { status: 'ok', title: 'Contrato por escrito', detail: 'Existe documento. Verifica su contenido.' };
+    if (a.contract === 'si') return { status: 'ok', verify: true, title: 'Contrato por escrito', detail: 'Existe documento. Verifica su contenido.' };
     if (a.contract === 'no') return { status: 'alert', title: 'Sin contrato por escrito', detail: 'Sin documento no hay condiciones claras ni dónde reclamar.' };
     return { status: 'doubt', title: 'Sin contrato por escrito', detail: 'No respondiste esta pregunta.' };
   }

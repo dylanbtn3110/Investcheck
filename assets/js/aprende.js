@@ -304,24 +304,76 @@
     listC.appendChild(art);
   });
 
+  /* Pestañas: Lecciones, Casos recientes y Simulador de pérdida (auditoría recibida #2 y #3) */
+  var tabS = document.getElementById('tab-simulador');
+  var panelS = document.getElementById('panel-simulador');
+  var tabs = [
+    { id: 'lecciones', tab: tabL, panel: panelL },
+    { id: 'casos', tab: tabC, panel: panelC }
+  ];
+  if (tabS && panelS) tabs.push({ id: 'simulador', tab: tabS, panel: panelS });
   function select(which, focus) {
-    var cases = which === 'casos';
-    tabL.setAttribute('aria-selected', String(!cases));
-    tabC.setAttribute('aria-selected', String(cases));
-    tabL.tabIndex = cases ? -1 : 0;
-    tabC.tabIndex = cases ? 0 : -1;
-    panelL.hidden = cases;
-    panelC.hidden = !cases;
-    if (focus) (cases ? tabC : tabL).focus();
+    tabs.forEach(function (t) {
+      var on = t.id === which;
+      t.tab.setAttribute('aria-selected', String(on));
+      t.tab.tabIndex = on ? 0 : -1;
+      t.panel.hidden = !on;
+      if (on && focus) t.tab.focus();
+    });
   }
-  tabL.addEventListener('click', function () { select('lecciones'); });
-  tabC.addEventListener('click', function () { select('casos'); });
-  [tabL, tabC].forEach(function (t) {
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { select(t === tabL ? 'casos' : 'lecciones', true); e.preventDefault(); }
+  tabs.forEach(function (t, i) {
+    t.tab.addEventListener('click', function () { select(t.id); });
+    t.tab.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+      if (!d) return;
+      select(tabs[(i + d + tabs.length) % tabs.length].id, true);
+      e.preventDefault();
     });
   });
   if (location.hash === '#casos') select('casos');
+  if (location.hash === '#simulador') select('simulador');
+
+  /* US23: simulador de pérdida. El resultado solo aparece al simular y usa el ahorro que el usuario indica. */
+  var simForm = document.getElementById('sim-form');
+  var simOut = document.getElementById('sim-result');
+  function num(v) { return parseFloat(String(v || '').replace(/,/g, '').trim()); }
+  function soles(n) { return 'S/ ' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function setErr(name, bad) {
+    var f = simForm.querySelector('[data-field="' + name + '"]');
+    f.classList.toggle('has-error', bad);
+    f.querySelector('input').setAttribute('aria-invalid', String(bad));
+    return bad;
+  }
+  if (simForm && simOut) {
+    simForm.addEventListener('input', function () { simOut.hidden = true; });
+    simForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var amount = num(simForm.elements.amount.value);
+      var loss = num(simForm.elements.loss.value);
+      var savingRaw = simForm.elements.saving.value.trim();
+      var saving = num(savingRaw);
+      var bad = false;
+      bad = setErr('sim-amount', !(amount > 0)) || bad;
+      bad = setErr('sim-loss', !(loss >= 1 && loss <= 100)) || bad;
+      bad = setErr('sim-saving', savingRaw !== '' && !(saving > 0)) || bad;
+      if (bad) { simOut.hidden = true; var first = simForm.querySelector('.has-error input'); if (first) first.focus(); return; }
+      var lost = amount * loss / 100;
+      simOut.textContent = '';
+      var icon = document.createElement('span');
+      icon.className = 'icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = 'info';
+      var p = document.createElement('p');
+      var text = 'Si pierdes el ' + loss + ' % de ' + soles(amount) + ', perderías ' + soles(lost) + ' y te quedarían ' + soles(amount - lost) + '.';
+      if (saving > 0) {
+        var months = lost / saving;
+        text += ' Con un ahorro de ' + soles(saving) + ' al mes, equivale a ' + (months < 1 ? 'menos de un mes' : (Math.round(months * 10) / 10) + ' meses') + ' de ahorro.';
+      }
+      text += ' Pregúntate si podrías perder ese monto sin afectar tu vida diaria. InvestCheck no sugiere dónde invertir.';
+      p.textContent = text;
+      simOut.appendChild(icon);
+      simOut.appendChild(p);
+      simOut.hidden = false;
+    });
+  }
 
   /* Abre la lección indicada en el enlace (por ejemplo, desde el Centro de ayuda) */
   var target = location.hash && document.querySelector('details[data-lesson]' + location.hash);

@@ -681,3 +681,9 @@ html.dark:not(.hc) img[src$="isotipo.svg"] { filter: brightness(1.15); }
 .email-status { margin: var(--space-md) 0 0; font-size: var(--text-label); line-height: var(--leading-label); font-weight: var(--weight-semibold); }
 .email-status.is-ok { color: var(--color-risk-low); }
 .email-status.is-error { color: var(--color-risk-high); }
+
+/* Señal sin alerta que hay que comprobar (auditoría recibida #4) y leyenda de íconos */
+.signal-list .is-verify .icon { color: var(--color-primary); }
+.signal-list li.signal-legend { flex-wrap: wrap; gap: var(--space-xs) var(--space-md); padding-top: 0; font-size: var(--text-caption, 12px); color: var(--color-gray-600); }
+.signal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.signal-legend .is-alert .icon { color: var(--color-risk-high); } .signal-legend .is-doubt .icon { color: var(--color-risk-medium); } .signal-legend .is-verify .icon { color: var(--color-primary); } .signal-legend .is-ok .icon { color: var(--color-risk-low); }

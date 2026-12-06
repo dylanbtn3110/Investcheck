@@ -336,10 +336,17 @@
     );
 
     var list = el('ul', { class: 'signal-list card', 'aria-label': 'Señales revisadas' });
+    list.appendChild(el('li', { class: 'signal-legend', 'aria-hidden': 'true' },
+      el('span', { class: 'is-alert' }, icon('close', 'icon-sm'), 'Alerta'),
+      el('span', { class: 'is-doubt' }, icon('help', 'icon-sm'), 'Por verificar'),
+      el('span', { class: 'is-verify' }, icon('fact_check', 'icon-sm'), 'Sin alerta, compruébalo'),
+      el('span', { class: 'is-ok' }, icon('check', 'icon-sm'), 'Sin alerta')));
     res.signals.forEach(function (s) {
-      var cls = s.status === 'alert' ? 'is-alert' : (s.status === 'ok' ? 'is-ok' : 'is-doubt');
-      var name = s.status === 'alert' ? 'close' : (s.status === 'ok' ? 'check' : 'help');
-      var stateText = s.status === 'alert' ? 'Señal de alerta. ' : (s.status === 'ok' ? 'Sin señal. ' : 'Por verificar. ');
+      /* Auditoría recibida #4: una señal sin alerta que aún hay que comprobar no lleva check verde */
+      var okVerify = s.status === 'ok' && s.verify;
+      var cls = s.status === 'alert' ? 'is-alert' : (okVerify ? 'is-verify' : (s.status === 'ok' ? 'is-ok' : 'is-doubt'));
+      var name = s.status === 'alert' ? 'close' : (okVerify ? 'fact_check' : (s.status === 'ok' ? 'check' : 'help'));
+      var stateText = s.status === 'alert' ? 'Señal de alerta. ' : (okVerify ? 'Sin alerta, pero compruébalo. ' : (s.status === 'ok' ? 'Sin señal. ' : 'Por verificar. '));
       list.appendChild(el('li', { class: cls },
         icon(name),
         el('div', {}, el('strong', {}, el('span', { class: 'sr-only', text: stateText }), s.title), el('span', { class: 'detail', text: s.detail }))
@@ -354,7 +361,8 @@
       el('div', { style: 'margin-top: var(--space-md);' }, steps),
       el('div', { class: 'btn-row', style: 'margin-top: var(--space-lg);' },
         el('a', { class: 'btn btn-secondary', href: 'verificar.html', text: 'Cómo verificar al emisor' }),
-        el('a', { class: 'btn btn-tertiary', href: 'senales.html' }, 'Entender las señales', icon('arrow_forward', 'icon-sm'))
+        el('a', { class: 'btn btn-tertiary', href: 'senales.html' }, 'Entender las señales', icon('arrow_forward', 'icon-sm')),
+        el('a', { class: 'btn btn-tertiary', href: 'aprende.html#simulador' }, 'Simular cuánto podrías perder', icon('arrow_forward', 'icon-sm'))
       )
     );
 

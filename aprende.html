@@ -58,6 +58,7 @@
   <div class="tabs" role="tablist" aria-label="Contenido de Aprende">
     <button type="button" role="tab" id="tab-lecciones" aria-controls="panel-lecciones" aria-selected="true">Lecciones</button>
     <button type="button" role="tab" id="tab-casos" aria-controls="panel-casos" aria-selected="false" tabindex="-1">Casos recientes</button>
+    <button type="button" role="tab" id="tab-simulador" aria-controls="panel-simulador" aria-selected="false" tabindex="-1">Simulador de pérdida</button>
   </div>
 </div>
 
@@ -211,6 +212,41 @@
       <h2 id="casos-title" class="t-h3">Advertencias y casos con fuente pública</h2>
       <p class="muted" style="margin: var(--space-sm) 0 var(--space-lg);">Solo mostramos comunicados y publicaciones de los reguladores, con enlace a la fuente. Revisa siempre la fecha en el documento original.</p>
       <div id="casos-list" style="display: grid; gap: var(--gutter);"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="panel-simulador" role="tabpanel" aria-labelledby="tab-simulador" hidden>
+<section class="section" style="padding-top: 0;" aria-labelledby="sim-title">
+  <div class="container">
+    <div style="max-width: 40rem;">
+      <h2 id="sim-title" class="t-h3">¿Cuánto podrías perder?</h2>
+      <p class="muted" style="margin: var(--space-sm) 0 var(--space-lg);">Prueba distintos escenarios antes de decidir. Toda inversión puede perder valor; esta simulación no sugiere dónde invertir.</p>
+      <form id="sim-form" class="card" novalidate>
+        <div class="form-grid">
+          <div class="field" data-field="sim-amount">
+            <label for="sim-amount">Monto que invertirías</label>
+            <div class="input-group"><span class="prefix" aria-hidden="true">S/</span><input class="control" id="sim-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="5,000.00" aria-describedby="sim-amount-hint sim-amount-error" required></div>
+            <p class="hint" id="sim-amount-hint">Ingresa el monto total en soles.</p>
+            <p class="error-msg" id="sim-amount-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Ingresa un monto mayor a S/ 0.</span></p>
+          </div>
+          <div class="field" data-field="sim-loss">
+            <label for="sim-loss">Porcentaje de pérdida</label>
+            <div class="input-group"><input class="control" id="sim-loss" name="loss" type="text" inputmode="decimal" autocomplete="off" placeholder="30" aria-describedby="sim-loss-hint sim-loss-error" required><span class="suffix" aria-hidden="true">%</span></div>
+            <p class="hint" id="sim-loss-hint">Entre 1 % y 100 %. Si la oferta es un fraude, puedes perderlo todo (100 %).</p>
+            <p class="error-msg" id="sim-loss-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Ingresa un porcentaje entre 1 y 100.</span></p>
+          </div>
+          <div class="field" data-field="sim-saving">
+            <label for="sim-saving">Tu ahorro mensual (opcional)</label>
+            <div class="input-group"><span class="prefix" aria-hidden="true">S/</span><input class="control" id="sim-saving" name="saving" type="text" inputmode="decimal" autocomplete="off" placeholder="500.00" aria-describedby="sim-saving-hint sim-saving-error"></div>
+            <p class="hint" id="sim-saving-hint">Si lo indicas, te decimos a cuántos meses de ahorro equivale la pérdida.</p>
+            <p class="error-msg" id="sim-saving-error" role="alert"><span class="icon" aria-hidden="true">error</span><span class="msg">Si lo indicas, debe ser mayor a S/ 0.</span></p>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-lg);"><button type="submit" class="btn btn-primary">Simular</button></div>
+      </form>
+      <div id="sim-result" class="note" style="margin-top: var(--gutter);" role="status" aria-live="polite" hidden></div>
     </div>
   </div>
 </section>
