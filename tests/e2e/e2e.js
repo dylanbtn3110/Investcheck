@@ -62,7 +62,7 @@ const { chromium } = require('playwright');
   ok((await p.textContent('.similar-note')).includes('Oferta A'), 'US24 nombra la oferta guardada');
   // calificación
   await p.check('input[name^=rating-][value="4"]', { force: true });
-  await p.click('#result .card button:has-text("Enviar")');
+  await p.click('#result .card button:text-is("Enviar")');
   ok((await p.textContent('#result')).includes('Gracias por tu opinión'), 'US44 calificación enviada');
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem('investcheck.ratings')).length === 1), 'US44 guardada local');
   // comparar
