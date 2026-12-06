@@ -30,7 +30,6 @@
     'El problema que atendemos, cómo funciona la evaluación y qué muestra el resultado.': 'The problem we address, how the check works and what the result shows.',
     '¿Prefieres leer? ': 'Prefer to read? ',
     'Conoce al equipo y el proyecto': 'Meet the team and the project',
-    'Conoce al equipo': 'Meet the team',
     'Ajustes': 'Settings',
     'Iniciar evaluación': 'Start check',
     'Iniciar': 'Start',
